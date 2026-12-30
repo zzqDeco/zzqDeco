@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 import { execSync } from 'node:child_process';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -9,8 +9,15 @@ const USERNAME = 'zzqDeco';
 const PROFILE_REPO = 'zzqdeco';
 const RSS_URL = 'https://zzqdeco.github.io/rss.xml';
 const MAX_RSS_POSTS = 5;
+// Language shares are quantized to this step before rendering and caching, so
+// tiny byte-level changes in any repo don't produce a new SVG (and bot commit)
+// unless the displayed percentage actually changes.
+const SHARE_STEP = 0.001;
 const EXCLUDED_LANGS = new Set([
   'HTML',
+  'Jupyter Notebook',
+  'TeX',
+  'Roff',
   'CSS',
   'SCSS',
   'Sass',
@@ -24,6 +31,10 @@ const EXCLUDED_LANGS = new Set([
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ASSETS_DIR = path.resolve(__dirname, '..', 'assets');
+// Last successfully fetched data. Used per-source when a fetch fails, so a
+// transient network/API error never overwrites the profile with stale or
+// partial content.
+const CACHE_PATH = path.join(ASSETS_DIR, 'profile-data.json');
 
 const SHEET_W = 880;
 const SHEET_H = 868;
@@ -190,49 +201,6 @@ const FOCUS_LINES = [
   'Neural Audio  ·  Retrieval & Ranking',
 ];
 
-const FALLBACK_POSTS = [
-  {
-    pubDate: '2026-12-13',
-    link: 'https://zzqdeco.github.io/blog/tcp-udp-quic-transport-protocol-evolution-and-custom-protocol-design/',
-    title: '从 TCP、UDP 到 QUIC：传输协议的设计演进与自建协议思考',
-  },
-  {
-    pubDate: '2026-10-27',
-    link: 'https://zzqdeco.github.io/blog/claude-code-hallucination-reduction-design-reading/',
-    title: 'Claude Code 精读：工具证据、上下文工程与减少模型幻觉的设计',
-  },
-  {
-    pubDate: '2026-08-24',
-    link: 'https://zzqdeco.github.io/blog/trustmark-universal-watermarking-arbitrary-resolution-paper-reading/',
-    title: 'TrustMark 论文精读：任意分辨率图像水印、频谱损失与可重水印工作流',
-  },
-  {
-    pubDate: '2026-07-22',
-    link: 'https://zzqdeco.github.io/blog/sufleca-cad-to-image-alignment-feature-learning-paper-reading/',
-    title: 'SUFLECA 论文精读：大规模 NOC 特征学习、几何一致匹配与零样本 CAD 对齐',
-  },
-  {
-    pubDate: '2026-07-20',
-    link: 'https://zzqdeco.github.io/blog/neo4j-graph-database-cypher-storage-engine-source-reading/',
-    title: 'Neo4j 源码精读：属性图、Cypher 查询引擎、事务存储与图数据库工程',
-  },
-];
-
-const FALLBACK_STATS = {
-  originalRepoCount: 28,
-  blogPostCount: 36,
-  latestPosts: FALLBACK_POSTS,
-  topLanguages: [
-    { name: 'Go', bytes: 11496894, share: 0.278, repoCount: 6 },
-    { name: 'Swift', bytes: 10371947, share: 0.251, repoCount: 4 },
-    { name: 'TypeScript', bytes: 7479597, share: 0.181, repoCount: 5 },
-    { name: 'Rust', bytes: 5937358, share: 0.144, repoCount: 3 },
-    { name: 'Python', bytes: 2010877, share: 0.063, repoCount: 4 },
-    { name: 'Zig', bytes: 765655, share: 0.019, repoCount: 2 },
-  ],
-  remainderShare: 0.064,
-};
-
 function escapeXml(value) {
   return String(value)
     .replaceAll('&', '&amp;')
@@ -325,6 +293,17 @@ function truncateVisual(str, maxPx, fontSize) {
   return `${cut.replace(/[\s，、：:,;&·—-]+$/, '')}…`;
 }
 
+function warn(message) {
+  console.warn(`[generate_cards] ${message}`);
+  if (process.env.GITHUB_ACTIONS) {
+    console.log(`::warning title=generate_cards::${message}`);
+  }
+}
+
+function quantizeShare(share) {
+  return Number((Math.round(share / SHARE_STEP) * SHARE_STEP).toFixed(4));
+}
+
 function resolveGitHubToken() {
   if (process.env.GITHUB_TOKEN?.trim()) {
     return process.env.GITHUB_TOKEN.trim();
@@ -387,12 +366,15 @@ function aggregateRepoNodes(repos) {
     throw new Error('No programming language bytes found');
   }
 
-  const topSix = sorted.slice(0, 6).map((item) => ({
-    ...item,
-    share: item.bytes / totalBytes,
+  // Raw byte counts are intentionally dropped: only quantized shares are
+  // rendered and cached, keeping the output stable across tiny code changes.
+  const topSix = sorted.slice(0, 6).map(({ name, repoCount, bytes }) => ({
+    name,
+    share: quantizeShare(bytes / totalBytes),
+    repoCount,
   }));
   const topSum = topSix.reduce((sum, item) => sum + item.share, 0);
-  const remainderShare = Math.max(0, 1 - topSum);
+  const remainderShare = Math.max(0, quantizeShare(1 - topSum));
 
   return {
     originalRepoCount: repos.length,
@@ -403,15 +385,19 @@ function aggregateRepoNodes(repos) {
 
 async function fetchRepoStatsGraphQL(token) {
   const query = `
-    query ($login: String!) {
+    query ($login: String!, $after: String) {
       user(login: $login) {
-        repositories(first: 100, ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false) {
+        repositories(first: 100, after: $after, ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false) {
+          pageInfo {
+            hasNextPage
+            endCursor
+          }
           nodes {
             name
             primaryLanguage {
               name
             }
-            languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
+            languages(first: 100, orderBy: { field: SIZE, direction: DESC }) {
               edges {
                 size
                 node {
@@ -425,25 +411,34 @@ async function fetchRepoStatsGraphQL(token) {
     }
   `;
 
-  const response = await fetchWithTimeout('https://api.github.com/graphql', {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${token}`,
-      'Content-Type': 'application/json',
-      'User-Agent': 'zzqDeco-profile-generator',
-    },
-    body: JSON.stringify({ query, variables: { login: USERNAME } }),
-  });
+  const nodes = [];
+  let after = null;
+  do {
+    const response = await fetchWithTimeout('https://api.github.com/graphql', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+        'User-Agent': 'zzqDeco-profile-generator',
+      },
+      body: JSON.stringify({ query, variables: { login: USERNAME, after } }),
+    });
 
-  if (!response.ok) {
-    throw new Error(`GraphQL HTTP ${response.status}`);
-  }
+    if (!response.ok) {
+      throw new Error(`GraphQL HTTP ${response.status}`);
+    }
 
-  const payload = await response.json();
-  const nodes = payload?.data?.user?.repositories?.nodes;
-  if (!Array.isArray(nodes)) {
-    throw new Error('Unexpected GraphQL response payload');
-  }
+    const payload = await response.json();
+    if (Array.isArray(payload?.errors) && payload.errors.length > 0) {
+      throw new Error(`GraphQL errors: ${payload.errors.map((e) => e.message).join('; ')}`);
+    }
+    const connection = payload?.data?.user?.repositories;
+    if (!Array.isArray(connection?.nodes)) {
+      throw new Error('Unexpected GraphQL response payload');
+    }
+    nodes.push(...connection.nodes);
+    after = connection.pageInfo?.hasNextPage ? connection.pageInfo.endCursor : null;
+  } while (after);
 
   return aggregateRepoNodes(
     nodes
@@ -466,42 +461,42 @@ async function fetchRepoStatsREST(token) {
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
   };
 
-  const reposResp = await fetchWithTimeout(
-    `https://api.github.com/users/${USERNAME}/repos?type=owner&per_page=100`,
-    { headers },
-  );
-  if (!reposResp.ok) {
-    throw new Error(`REST repos HTTP ${reposResp.status}`);
+  const allRepos = [];
+  for (let page = 1; ; page += 1) {
+    const reposResp = await fetchWithTimeout(
+      `https://api.github.com/users/${USERNAME}/repos?type=owner&per_page=100&page=${page}`,
+      { headers },
+    );
+    if (!reposResp.ok) {
+      throw new Error(`REST repos HTTP ${reposResp.status}`);
+    }
+    const pageRepos = await reposResp.json();
+    allRepos.push(...pageRepos);
+    if (pageRepos.length < 100) {
+      break;
+    }
   }
-
-  const allRepos = await reposResp.json();
   const originalRepos = allRepos.filter(
     (repo) => !repo.fork && !repo.private && repo.name.toLowerCase() !== PROFILE_REPO,
   );
 
+  // Any per-repo failure fails the whole source: silently dropping a repo's
+  // languages would publish skewed shares.
   const enriched = await Promise.all(
     originalRepos.map(async (repo) => {
-      try {
-        const langResp = await fetchWithTimeout(repo.languages_url, { headers });
-        if (!langResp.ok) {
-          throw new Error(`Lang HTTP ${langResp.status}`);
-        }
-        const langMap = await langResp.json();
-        return {
-          name: repo.name,
-          primaryLanguage: repo.language ?? null,
-          languages: Object.entries(langMap).map(([name, bytes]) => ({
-            name,
-            bytes: Number(bytes) || 0,
-          })),
-        };
-      } catch {
-        return {
-          name: repo.name,
-          primaryLanguage: repo.language ?? null,
-          languages: [],
-        };
+      const langResp = await fetchWithTimeout(repo.languages_url, { headers });
+      if (!langResp.ok) {
+        throw new Error(`Lang HTTP ${langResp.status} for ${repo.name}`);
       }
+      const langMap = await langResp.json();
+      return {
+        name: repo.name,
+        primaryLanguage: repo.language ?? null,
+        languages: Object.entries(langMap).map(([name, bytes]) => ({
+          name,
+          bytes: Number(bytes) || 0,
+        })),
+      };
     }),
   );
 
@@ -509,59 +504,73 @@ async function fetchRepoStatsREST(token) {
 }
 
 async function fetchRssData() {
-  try {
-    const response = await fetchWithTimeout(RSS_URL, {
-      headers: { 'User-Agent': 'zzqDeco-profile-generator' },
-    });
-    if (!response.ok) {
-      throw new Error(`RSS HTTP ${response.status}`);
-    }
-    const xml = await response.text();
-    const allItems = [...xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)].map((match) => {
-      const block = match[1];
-      return {
-        title: extractTag(block, 'title'),
-        link: extractTag(block, 'link'),
-        pubDate: formatUtcDate(extractTag(block, 'pubDate')),
-      };
-    });
-    const valid = allItems.filter((item) => item.title && item.pubDate);
-    if (valid.length === 0) {
-      throw new Error('Empty RSS items');
-    }
-    return {
-      blogPostCount: valid.length,
-      latestPosts: valid.slice(0, MAX_RSS_POSTS),
-    };
-  } catch (error) {
-    console.warn(`[generate_cards] RSS fallback (${error.message})`);
-    return {
-      blogPostCount: FALLBACK_STATS.blogPostCount,
-      latestPosts: FALLBACK_STATS.latestPosts,
-    };
+  const response = await fetchWithTimeout(RSS_URL, {
+    headers: { 'User-Agent': 'zzqDeco-profile-generator' },
+  });
+  if (!response.ok) {
+    throw new Error(`RSS HTTP ${response.status}`);
   }
+  const xml = await response.text();
+  const allItems = [...xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)].map((match) => {
+    const block = match[1];
+    return {
+      title: extractTag(block, 'title'),
+      link: extractTag(block, 'link'),
+      pubDate: formatUtcDate(extractTag(block, 'pubDate')),
+    };
+  });
+  const valid = allItems.filter((item) => item.title && item.pubDate);
+  if (valid.length === 0) {
+    throw new Error('Empty RSS items');
+  }
+  return {
+    blogPostCount: valid.length,
+    latestPosts: valid.slice(0, MAX_RSS_POSTS),
+  };
+}
+
+async function fetchRepoStats(token) {
+  if (token) {
+    try {
+      return await fetchRepoStatsGraphQL(token);
+    } catch (error) {
+      warn(`GraphQL failed, falling back to REST (${error.message})`);
+    }
+  }
+  return fetchRepoStatsREST(token);
+}
+
+async function readCache() {
+  try {
+    return JSON.parse(await readFile(CACHE_PATH, 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
+function resolveSource(label, result, cached) {
+  if (result.status === 'fulfilled') {
+    return result.value;
+  }
+  const reason = result.reason?.message ?? String(result.reason);
+  if (cached) {
+    warn(`${label} fetch failed, reusing last good data from ${path.basename(CACHE_PATH)} (${reason})`);
+    return cached;
+  }
+  throw new Error(`${label} fetch failed and no cached data is available (${reason})`);
 }
 
 async function loadProfileData() {
   const token = resolveGitHubToken();
-  const rssData = await fetchRssData();
+  const cache = await readCache();
+  const [rssResult, repoResult] = await Promise.allSettled([
+    fetchRssData(),
+    fetchRepoStats(token),
+  ]);
 
-  if (token) {
-    try {
-      const repoStats = await fetchRepoStatsGraphQL(token);
-      return { ...repoStats, ...rssData };
-    } catch (error) {
-      console.warn(`[generate_cards] GraphQL fallback to REST (${error.message})`);
-    }
-  }
-
-  try {
-    const repoStats = await fetchRepoStatsREST(token);
-    return { ...repoStats, ...rssData };
-  } catch (error) {
-    console.warn(`[generate_cards] REST fallback to defaults (${error.message})`);
-    return { ...FALLBACK_STATS, ...rssData };
-  }
+  const rss = resolveSource('RSS', rssResult, cache?.rss);
+  const repos = resolveSource('Repo stats', repoResult, cache?.repos);
+  return { rss, repos };
 }
 
 function renderWorkQuadrant(quad, t) {
@@ -773,7 +782,8 @@ ${focusMarkup}
 }
 
 async function main() {
-  const data = await loadProfileData();
+  const { rss, repos } = await loadProfileData();
+  const data = { ...repos, ...rss };
   const lightSvg = renderProfileSvg('light', data);
   const darkSvg = renderProfileSvg('dark', data);
 
@@ -781,6 +791,7 @@ async function main() {
   await Promise.all([
     writeFile(path.join(ASSETS_DIR, 'profile-light.svg'), lightSvg, 'utf8'),
     writeFile(path.join(ASSETS_DIR, 'profile-dark.svg'), darkSvg, 'utf8'),
+    writeFile(CACHE_PATH, `${JSON.stringify({ rss, repos }, null, 2)}\n`, 'utf8'),
   ]);
 
   console.log(
