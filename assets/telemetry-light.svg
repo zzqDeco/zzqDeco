@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img" aria-label="zzqDeco Research Focus and Stack Telemetry">
+  <title>zzqDeco — Research Focus &amp; Stack Telemetry</title>
+    <style>
+      .ui { font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Segoe UI', 'PingFang SC', sans-serif; }
+      .mono { font-family: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Monaco, Consolas, monospace; }
+    </style>
+  <defs>
+    <clipPath id="stack-bar-clip">
+      <rect x="468" y="54" width="380" height="8" rx="4" />
+    </clipPath>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="879" height="299" rx="8" fill="#faf8f5" stroke="#e7e2dc" stroke-width="1" />
+  <line x1="440" y1="28" x2="440" y2="272" stroke="#e7e2dc" stroke-width="1" />
+
+  <!-- Left column header -->
+  <line x1="32" y1="34" x2="52" y2="34" stroke="#9a3412" stroke-width="1.5" />
+  <text x="62" y="38" class="mono" font-size="11" font-weight="600" letter-spacing="1.3"><tspan fill="#9a3412">01 /</tspan><tspan dx="6" fill="#78716c">RESEARCH &amp; FOCUS</tspan></text>
+
+  <!-- Left column items -->
+  <text x="32" y="76" class="ui" font-size="13.5" font-weight="700" fill="#1c1917">Agent &amp; Multi-Turn RL</text>
+  <text x="32" y="95" class="ui" font-size="11.5" font-weight="400" fill="#78716c">Long-horizon credit assignment, memory graphs &amp; tool grounding</text>
+  <line x1="32" y1="111" x2="412" y2="111" stroke="#e7e2dc" stroke-width="1" stroke-dasharray="3 3" />
+  <text x="32" y="131" class="ui" font-size="13.5" font-weight="700" fill="#1c1917">Creative &amp; Audio Workbenches</text>
+  <text x="32" y="150" class="ui" font-size="11.5" font-weight="400" fill="#78716c">Low-latency Rust/GPUI &amp; SwiftUI apps, neural vocal &amp; synth DSP</text>
+  <line x1="32" y1="166" x2="412" y2="166" stroke="#e7e2dc" stroke-width="1" stroke-dasharray="3 3" />
+  <text x="32" y="186" class="ui" font-size="13.5" font-weight="700" fill="#1c1917">3D Vision &amp; Scene Generation</text>
+  <text x="32" y="205" class="ui" font-size="11.5" font-weight="400" fill="#78716c">Structured 3D latents, mesh reconstruction &amp; layout diffusion</text>
+  <line x1="32" y1="221" x2="412" y2="221" stroke="#e7e2dc" stroke-width="1" stroke-dasharray="3 3" />
+  <text x="32" y="241" class="ui" font-size="13.5" font-weight="700" fill="#1c1917">Retrieval, Ranking &amp; AI Infra</text>
+  <text x="32" y="260" class="ui" font-size="11.5" font-weight="400" fill="#78716c">Generative recommenders, graph engines &amp; agentic dev tooling</text>
+
+  <!-- Right column header -->
+  <line x1="468" y1="34" x2="488" y2="34" stroke="#9a3412" stroke-width="1.5" />
+  <text x="498" y="38" class="mono" font-size="11" font-weight="600" letter-spacing="1.3"><tspan fill="#9a3412">02 /</tspan><tspan dx="6" fill="#78716c">STACK TELEMETRY</tspan></text>
+  <text x="848" y="38" text-anchor="end" class="mono" font-size="10.5" font-weight="500" letter-spacing="1.0" fill="#a8a29e">NON-FORK BYTES</text>
+
+  <!-- Stacked bar -->
+  <rect x="468" y="54" width="380" height="8" rx="4" fill="#f0ede8" />
+  <g clip-path="url(#stack-bar-clip)">
+    <rect x="468.00" y="54" width="103.32" height="8" fill="#076678" />
+    <rect x="572.82" y="54" width="93.21" height="8" fill="#9d0006" />
+    <rect x="667.53" y="54" width="67.22" height="8" fill="#b57614" />
+    <rect x="736.25" y="54" width="53.36" height="8" fill="#8f3f71" />
+    <rect x="791.11" y="54" width="23.19" height="8" fill="#427b58" />
+    <rect x="815.80" y="54" width="6.88" height="8" fill="#79740e" />
+    <rect x="824.18" y="54" width="23.82" height="8" fill="#a8a29e" />
+  </g>
+
+  <!-- Language breakdown rows -->
+  <circle cx="474" cy="88" r="4.5" fill="#076678" />
+  <text x="488" y="92" class="mono" font-size="12" font-weight="700" fill="#1c1917">Go</text>
+  <text x="586" y="92" class="mono" font-size="11" font-weight="400" fill="#78716c">6 repos</text>
+  <rect x="664" y="86" width="108" height="4" rx="2" fill="#f0ede8" />
+  <rect x="664" y="86" width="108" height="4" rx="2" fill="#076678" />
+  <text x="848" y="92" text-anchor="end" class="mono" font-size="11.5" font-weight="500" fill="#44403c">27.8%</text>
+  <line x1="468" y1="102" x2="848" y2="102" stroke="#e7e2dc" stroke-width="1" stroke-dasharray="3 3" />
+  <circle cx="474" cy="114" r="4.5" fill="#9d0006" />
+  <text x="488" y="118" class="mono" font-size="12" font-weight="700" fill="#1c1917">Swift</text>
+  <text x="586" y="118" class="mono" font-size="11" font-weight="400" fill="#78716c">4 repos</text>
+  <rect x="664" y="112" width="108" height="4" rx="2" fill="#f0ede8" />
+  <rect x="664" y="112" width="97" height="4" rx="2" fill="#9d0006" />
+  <text x="848" y="118" text-anchor="end" class="mono" font-size="11.5" font-weight="500" fill="#44403c">25.1%</text>
+  <line x1="468" y1="128" x2="848" y2="128" stroke="#e7e2dc" stroke-width="1" stroke-dasharray="3 3" />
+  <circle cx="474" cy="140" r="4.5" fill="#b57614" />
+  <text x="488" y="144" class="mono" font-size="12" font-weight="700" fill="#1c1917">TypeScript</text>
+  <text x="586" y="144" class="mono" font-size="11" font-weight="400" fill="#78716c">5 repos</text>
+  <rect x="664" y="138" width="108" height="4" rx="2" fill="#f0ede8" />
+  <rect x="664" y="138" width="70" height="4" rx="2" fill="#b57614" />
+  <text x="848" y="144" text-anchor="end" class="mono" font-size="11.5" font-weight="500" fill="#44403c">18.1%</text>
+  <line x1="468" y1="154" x2="848" y2="154" stroke="#e7e2dc" stroke-width="1" stroke-dasharray="3 3" />
+  <circle cx="474" cy="166" r="4.5" fill="#8f3f71" />
+  <text x="488" y="170" class="mono" font-size="12" font-weight="700" fill="#1c1917">Rust</text>
+  <text x="586" y="170" class="mono" font-size="11" font-weight="400" fill="#78716c">3 repos</text>
+  <rect x="664" y="164" width="108" height="4" rx="2" fill="#f0ede8" />
+  <rect x="664" y="164" width="56" height="4" rx="2" fill="#8f3f71" />
+  <text x="848" y="170" text-anchor="end" class="mono" font-size="11.5" font-weight="500" fill="#44403c">14.4%</text>
+  <line x1="468" y1="180" x2="848" y2="180" stroke="#e7e2dc" stroke-width="1" stroke-dasharray="3 3" />
+  <circle cx="474" cy="192" r="4.5" fill="#427b58" />
+  <text x="488" y="196" class="mono" font-size="12" font-weight="700" fill="#1c1917">Python</text>
+  <text x="586" y="196" class="mono" font-size="11" font-weight="400" fill="#78716c">4 repos</text>
+  <rect x="664" y="190" width="108" height="4" rx="2" fill="#f0ede8" />
+  <rect x="664" y="190" width="24" height="4" rx="2" fill="#427b58" />
+  <text x="848" y="196" text-anchor="end" class="mono" font-size="11.5" font-weight="500" fill="#44403c">6.3%</text>
+  <line x1="468" y1="206" x2="848" y2="206" stroke="#e7e2dc" stroke-width="1" stroke-dasharray="3 3" />
+  <circle cx="474" cy="218" r="4.5" fill="#79740e" />
+  <text x="488" y="222" class="mono" font-size="12" font-weight="700" fill="#1c1917">Zig</text>
+  <text x="586" y="222" class="mono" font-size="11" font-weight="400" fill="#78716c">2 repos</text>
+  <rect x="664" y="216" width="108" height="4" rx="2" fill="#f0ede8" />
+  <rect x="664" y="216" width="8" height="4" rx="2" fill="#79740e" />
+  <text x="848" y="222" text-anchor="end" class="mono" font-size="11.5" font-weight="500" fill="#44403c">1.9%</text>
+
+  <!-- Summary footer -->
+  <line x1="468" y1="244" x2="848" y2="244" stroke="#e7e2dc" stroke-width="1" />
+  <text x="468" y="267" class="mono" font-size="11.5"><tspan font-weight="700" fill="#1c1917">28</tspan><tspan dx="5" fill="#78716c">original repos</tspan></text>
+  <text x="658" y="267" text-anchor="middle" class="mono" font-size="11.5"><tspan font-weight="700" fill="#1c1917">36</tspan><tspan dx="5" fill="#78716c">deep notes</tspan></text>
+  <text x="848" y="267" text-anchor="end" class="mono" font-size="11.5"><tspan font-weight="700" fill="#9a3412">6</tspan><tspan dx="5" fill="#78716c">core stacks</tspan></text>
+</svg>

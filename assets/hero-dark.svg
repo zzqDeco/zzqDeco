@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="248" viewBox="0 0 880 248" role="img" aria-label="zzqDeco — Tech and Life for Future">
+  <title>zzqDeco — Tech &amp; Life for Future</title>
+    <style>
+      .ui { font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Segoe UI', 'PingFang SC', sans-serif; }
+      .mono { font-family: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Monaco, Consolas, monospace; }
+    </style>
+  <rect x="0.5" y="0.5" width="879" height="247" rx="8" fill="#161514" stroke="#2e2b28" stroke-width="1" />
+
+  <!-- Top kicker -->
+  <line x1="36" y1="32" x2="60" y2="32" stroke="#e3986d" stroke-width="1.5" />
+  <text x="70" y="36" class="mono" font-size="11.5" font-weight="600" letter-spacing="1.4"><tspan fill="#e3986d">$ WHOAMI</tspan><tspan dx="8" fill="#8f8880">·</tspan><tspan dx="8" fill="#8f8880">@ZZQDECO</tspan></text>
+  <text x="844" y="36" text-anchor="end" class="mono" font-size="11" font-weight="500" letter-spacing="1.1" fill="#8f8880">SENGINE.AI  ·  SHENZHEN, CN</text>
+
+  <!-- Editorial Headline -->
+  <text x="36" y="88" class="ui" font-size="38" font-weight="700" letter-spacing="-1.1" fill="#e8e4e0">Tech &amp; Life for&#160;<tspan fill="#e3986d">Future.</tspan></text>
+
+  <!-- Left-bordered editorial lede -->
+  <line x1="36" y1="110" x2="36" y2="162" stroke="#3d3935" stroke-width="2" />
+  <text x="52" y="128" class="ui" font-size="14.5" font-weight="600" fill="#c9c3bd">Full-Stack AI Engineer &amp; Researcher — Building only what I truly wanna build.</text>
+  <text x="52" y="152" class="ui" font-size="13.5" font-weight="400" fill="#8f8880">Multi-turn Agentic RL, 3D vision &amp; scene generation, neural audio DSP, and native creative workbenches.</text>
+
+  <!-- Hairline footer divider -->
+  <line x1="36" y1="188" x2="844" y2="188" stroke="#2e2b28" stroke-width="1" />
+
+  <!-- Domain pills -->
+  <rect x="36" y="204" width="92" height="24" rx="4" fill="#221f1d" stroke="#2e2b28" stroke-width="1" />
+  <text x="82" y="220" text-anchor="middle" class="mono" font-size="11" font-weight="500" fill="#c9c3bd">Agentic RL</text>
+  <rect x="138" y="204" width="106" height="24" rx="4" fill="#221f1d" stroke="#2e2b28" stroke-width="1" />
+  <text x="191" y="220" text-anchor="middle" class="mono" font-size="11" font-weight="500" fill="#c9c3bd">Neural Audio</text>
+  <rect x="254" y="204" width="85" height="24" rx="4" fill="#221f1d" stroke="#2e2b28" stroke-width="1" />
+  <text x="296.5" y="220" text-anchor="middle" class="mono" font-size="11" font-weight="500" fill="#c9c3bd">3D Vision</text>
+  <rect x="349" y="204" width="106" height="24" rx="4" fill="#221f1d" stroke="#2e2b28" stroke-width="1" />
+  <text x="402" y="220" text-anchor="middle" class="mono" font-size="11" font-weight="500" fill="#c9c3bd">Native Craft</text>
+
+  <!-- Contact metadata -->
+  <text x="844" y="220" text-anchor="end" class="mono" font-size="11.5" font-weight="500" fill="#8f8880"><tspan fill="#c9c3bd">zzqdeco.github.io</tspan><tspan dx="8" fill="#8f8880">·</tspan><tspan dx="8" fill="#8f8880">thermotics@icloud.com</tspan></text>
+</svg>
