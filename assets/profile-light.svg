@@ -149,38 +149,38 @@
   <g>
     <rect x="588" y="640" width="288" height="6" rx="3" fill="#eff2f5" />
     <g clip-path="url(#stack-bar-clip)">
-      <rect x="588.00" y="640" width="77.67" height="6" fill="#076678" />
-      <rect x="667.17" y="640" width="70.07" height="6" fill="#9d0006" />
-      <rect x="738.74" y="640" width="50.53" height="6" fill="#b57614" />
-      <rect x="790.77" y="640" width="40.22" height="6" fill="#8f3f71" />
-      <rect x="832.49" y="640" width="17.43" height="6" fill="#427b58" />
-      <rect x="851.42" y="640" width="5.17" height="6" fill="#79740e" />
-      <rect x="858.09" y="640" width="17.91" height="6" fill="#8c959f" />
+      <rect x="588.00" y="640" width="76.19" height="6" fill="#076678" />
+      <rect x="665.69" y="640" width="69.45" height="6" fill="#9d0006" />
+      <rect x="736.64" y="640" width="49.57" height="6" fill="#b57614" />
+      <rect x="787.71" y="640" width="43.66" height="6" fill="#8f3f71" />
+      <rect x="832.87" y="640" width="17.32" height="6" fill="#427b58" />
+      <rect x="851.69" y="640" width="5.07" height="6" fill="#79740e" />
+      <rect x="858.26" y="640" width="17.74" height="6" fill="#8c959f" />
     </g>
     <circle cx="591.8" cy="664" r="3.8" fill="#076678" />
     <text x="603" y="668" class="sans" font-size="12.5" font-weight="600" fill="#1f2328">Go</text>
     <text x="684" y="668" class="sans" font-size="11.5" font-weight="400" fill="#656d76">6 repos</text>
     <rect x="740" y="662.5" width="74" height="4" rx="2" fill="#eff2f5" />
     <rect x="740" y="662.5" width="74" height="4" rx="2" fill="#076678" />
-    <text x="876" y="668" text-anchor="end" class="mono" font-size="11.5" font-weight="500" fill="#424a53">27.8%</text>
+    <text x="876" y="668" text-anchor="end" class="mono" font-size="11.5" font-weight="500" fill="#424a53">27.3%</text>
     <circle cx="591.8" cy="685" r="3.8" fill="#9d0006" />
     <text x="603" y="689" class="sans" font-size="12.5" font-weight="600" fill="#1f2328">Swift</text>
     <text x="684" y="689" class="sans" font-size="11.5" font-weight="400" fill="#656d76">4 repos</text>
     <rect x="740" y="683.5" width="74" height="4" rx="2" fill="#eff2f5" />
     <rect x="740" y="683.5" width="67" height="4" rx="2" fill="#9d0006" />
-    <text x="876" y="689" text-anchor="end" class="mono" font-size="11.5" font-weight="500" fill="#424a53">25.1%</text>
+    <text x="876" y="689" text-anchor="end" class="mono" font-size="11.5" font-weight="500" fill="#424a53">24.9%</text>
     <circle cx="591.8" cy="706" r="3.8" fill="#b57614" />
     <text x="603" y="710" class="sans" font-size="12.5" font-weight="600" fill="#1f2328">TypeScript</text>
     <text x="684" y="710" class="sans" font-size="11.5" font-weight="400" fill="#656d76">5 repos</text>
     <rect x="740" y="704.5" width="74" height="4" rx="2" fill="#eff2f5" />
     <rect x="740" y="704.5" width="48" height="4" rx="2" fill="#b57614" />
-    <text x="876" y="710" text-anchor="end" class="mono" font-size="11.5" font-weight="500" fill="#424a53">18.1%</text>
+    <text x="876" y="710" text-anchor="end" class="mono" font-size="11.5" font-weight="500" fill="#424a53">17.8%</text>
     <circle cx="591.8" cy="727" r="3.8" fill="#8f3f71" />
     <text x="603" y="731" class="sans" font-size="12.5" font-weight="600" fill="#1f2328">Rust</text>
     <text x="684" y="731" class="sans" font-size="11.5" font-weight="400" fill="#656d76">3 repos</text>
     <rect x="740" y="725.5" width="74" height="4" rx="2" fill="#eff2f5" />
-    <rect x="740" y="725.5" width="38" height="4" rx="2" fill="#8f3f71" />
-    <text x="876" y="731" text-anchor="end" class="mono" font-size="11.5" font-weight="500" fill="#424a53">14.4%</text>
+    <rect x="740" y="725.5" width="42" height="4" rx="2" fill="#8f3f71" />
+    <text x="876" y="731" text-anchor="end" class="mono" font-size="11.5" font-weight="500" fill="#424a53">15.6%</text>
     <circle cx="591.8" cy="748" r="3.8" fill="#427b58" />
     <text x="603" y="752" class="sans" font-size="12.5" font-weight="600" fill="#1f2328">Python</text>
     <text x="684" y="752" class="sans" font-size="11.5" font-weight="400" fill="#656d76">4 repos</text>
@@ -192,7 +192,7 @@
     <text x="684" y="773" class="sans" font-size="11.5" font-weight="400" fill="#656d76">2 repos</text>
     <rect x="740" y="767.5" width="74" height="4" rx="2" fill="#eff2f5" />
     <rect x="740" y="767.5" width="5" height="4" rx="2" fill="#79740e" />
-    <text x="876" y="773" text-anchor="end" class="mono" font-size="11.5" font-weight="500" fill="#424a53">1.9%</text>
+    <text x="876" y="773" text-anchor="end" class="mono" font-size="11.5" font-weight="500" fill="#424a53">1.8%</text>
     <line x1="588" y1="786" x2="876" y2="786" stroke="#e6eaef" stroke-width="1" stroke-dasharray="3 3" />
     <text x="588" y="804" class="sans" font-size="11.5" font-weight="400" fill="#656d76">Agentic RL  ·  3D Vision &amp; Scene Gen</text>
     <text x="588" y="821" class="sans" font-size="11.5" font-weight="400" fill="#656d76">Neural Audio  ·  Retrieval &amp; Ranking</text>
