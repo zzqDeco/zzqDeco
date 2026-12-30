@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  actions: write # keepalive: re-enable this workflow to reset the 60-day inactivity timer
 
 concurrency:
   group: update-profile
@@ -19,10 +20,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout profile repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
 
@@ -31,14 +32,25 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/generate_cards.mjs
 
-      - name: Commit and push only if profile SVGs changed
+      - name: Commit and push only if profile assets changed
         run: |
           if [ -n "$(git status --porcelain assets)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add assets
-            git commit -m "chore(profile): sync latest blog posts and telemetry"
-            git push
+            git commit -m "chore(profile): sync latest blog posts and telemetry (${{ github.event_name }})"
+            # Rebase onto anything pushed while this run was in progress.
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
           else
             echo "No profile changes detected; skipping commit."
           fi
+
+      # GitHub disables scheduled workflows in public repos after 60 days without
+      # repository activity. Commits only happen when content changes, so
+      # re-enable the workflow on each scheduled run to keep the timer fresh.
+      - name: Keep scheduled workflow alive
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/update-profile.yml/enable"
