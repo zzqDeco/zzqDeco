@@ -1,244 +1,217 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="1048" viewBox="0 0 880 1048" role="img" aria-label="zzqDeco — Full-Stack AI Engineer and Researcher Profile">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="964" viewBox="0 0 880 964" role="img" aria-label="zzqDeco — Full-Stack AI Engineer and Researcher Profile">
   <title>zzqDeco — Tech &amp; Life for Future</title>
   <style>
-    .ui { font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; }
-    .mono { font-family: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Monaco, Consolas, monospace; }
+    .ui { font-family: 'IBM Plex Sans', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', 'Source Code Pro', Menlo, Monaco, Consolas, monospace; }
   </style>
   <defs>
     <clipPath id="sheet-clip">
-      <rect x="0.5" y="0.5" width="879" height="1047" rx="12" />
+      <rect x="0.5" y="0.5" width="879" height="963" rx="10" />
     </clipPath>
     <clipPath id="stack-bar-clip">
-      <rect x="546" y="754" width="284" height="8" rx="4" />
+      <rect x="552" y="720" width="292" height="6" rx="3" />
     </clipPath>
   </defs>
 
-  <!-- Unified sheet canvas & masthead -->
+  <!-- Pure open warm canvas -->
   <g clip-path="url(#sheet-clip)">
-    <rect x="0" y="0" width="880" height="1048" fill="#f6f3ee" />
-    <rect x="0" y="0" width="880" height="40" fill="#eee9e1" />
-    <line x1="0" y1="40" x2="880" y2="40" stroke="#e5dfd7" stroke-width="1" />
+    <rect x="0" y="0" width="880" height="964" fill="#faf8f5" />
   </g>
 
-  <!-- Masthead content -->
-  <text x="32" y="25" class="mono" font-size="11.5"><tspan fill="#9a3412" font-weight="700">$ whoami</tspan><tspan dx="8" fill="#a19a92">/</tspan><tspan dx="8" fill="#1c1917" font-weight="600">@zzqDeco</tspan></text>
-  <text x="848" y="25" text-anchor="end" class="mono" font-size="11"><tspan fill="#78716c">SENGINE.AI · SHENZHEN</tspan><tspan dx="10" fill="#a19a92">·</tspan><tspan dx="10" fill="#44403c">zzqdeco.github.io</tspan><tspan dx="10" fill="#a19a92">·</tspan><tspan dx="10" fill="#9a3412">thermotics@icloud.com</tspan></text>
+  <!-- Masthead -->
+  <text x="36" y="33" class="mono" font-size="11"><tspan fill="#9a3412" font-weight="700">$ whoami</tspan><tspan dx="8" fill="#a8a29e">/</tspan><tspan dx="8" fill="#1c1917" font-weight="600">@zzqDeco</tspan></text>
+  <text x="844" y="33" text-anchor="end" class="mono" font-size="10.2"><tspan fill="#78716c">SENGINE.AI</tspan><tspan dx="7" fill="#a8a29e">·</tspan><tspan dx="7" fill="#78716c">SHENZHEN, CN</tspan><tspan dx="7" fill="#a8a29e">·</tspan><tspan dx="7" fill="#44403c">zzqdeco.github.io</tspan><tspan dx="7" fill="#a8a29e">·</tspan><tspan dx="7" fill="#9a3412" font-weight="600">thermotics@icloud.com</tspan></text>
+  <line x1="36" y1="52" x2="844" y2="52" stroke="#e7e2dc" stroke-width="1" />
+  <line x1="36" y1="52" x2="72" y2="52" stroke="#9a3412" stroke-width="2" />
 
-  <!-- Zone 1: Hero & Inspector Snapshot -->
-  <line x1="32" y1="70" x2="52" y2="70" stroke="#9a3412" stroke-width="1.5" />
-  <text x="62" y="74" class="mono" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="#78716c">FULL-STACK AI ENGINEER &amp; RESEARCHER</text>
+  <!-- Zone 1: Hero + Open Right-Hand Inspector -->
+  <text x="36" y="94" class="mono" font-size="10" font-weight="600" letter-spacing="1.4" fill="#78716c">FULL-STACK AI ENGINEER &amp; RESEARCHER</text>
+  <text x="36" y="142" class="ui" font-size="40" font-weight="700" letter-spacing="-1.2" fill="#1c1917">Tech &amp; Life for&#160;<tspan fill="#9a3412">Future.</tspan></text>
 
-  <text x="32" y="122" class="ui" font-size="38" font-weight="700" letter-spacing="-1.1" fill="#1c1917">Tech &amp; Life for&#160;<tspan fill="#9a3412">Future.</tspan></text>
+  <line x1="36" y1="166" x2="36" y2="202" stroke="#9a3412" stroke-width="2" />
+  <text x="50" y="177" class="ui" font-size="13.5" font-weight="600" fill="#44403c">Building only what I truly wanna build.</text>
+  <text x="50" y="199" class="ui" font-size="11.5" font-weight="400" fill="#78716c">Agentic RL, neural audio &amp; native workbenches, 3D vision, and retrieval systems.</text>
 
-  <line x1="32" y1="142" x2="32" y2="196" stroke="#9a3412" stroke-width="2" />
-  <text x="48" y="159" class="ui" font-size="13.5" font-weight="600" fill="#44403c">Building only what I truly wanna build.</text>
-  <text x="48" y="183" class="ui" font-size="12.5" font-weight="400" fill="#78716c">从工作开始重新记录自己 — 专注 Agentic RL、神经音频与原生桌面工具、3D 生成与推荐检索。</text>
+  <line x1="572" y1="82" x2="572" y2="204" stroke="#e7e2dc" stroke-width="1" />
 
-  <!-- Right Inspector Mini-Card -->
+  <text x="600" y="94" class="mono" font-size="9.2" font-weight="600" letter-spacing="1.3" fill="#78716c">INDEX / SNAPSHOT</text>
+  <circle cx="840.5" cy="90.5" r="3.2" fill="#9a3412" />
+
+  <text x="600" y="125" class="mono" font-size="9.8" font-weight="500" letter-spacing="0.5" fill="#78716c">ORIGINAL REPOS</text>
+  <text x="844" y="125" text-anchor="end" class="mono" font-size="14" font-weight="700" fill="#1c1917">28</text>
+  <line x1="600" y1="138" x2="844" y2="138" stroke="#e7e2dc" stroke-width="1" stroke-dasharray="3 3" />
+
+  <text x="600" y="162" class="mono" font-size="9.8" font-weight="500" letter-spacing="0.5" fill="#78716c">DEEP NOTES</text>
+  <text x="844" y="162" text-anchor="end" class="mono" font-size="14" font-weight="700" fill="#1c1917">36</text>
+  <line x1="600" y1="175" x2="844" y2="175" stroke="#e7e2dc" stroke-width="1" stroke-dasharray="3 3" />
+
+  <text x="600" y="198" class="mono" font-size="9.4" font-weight="500" letter-spacing="0.3" fill="#78716c">PRIMARY STACK</text>
+  <text x="844" y="198" text-anchor="end" class="mono" font-size="9.5" font-weight="600" fill="#9a3412">Go · Swift · TS · Rust</text>
+
+  <line x1="36" y1="228" x2="844" y2="228" stroke="#e7e2dc" stroke-width="1" />
+
+  <!-- Zone 2: 01 / Selected Works (Open 2x2 Architectural Grid) -->
+  <text x="36" y="258"><tspan class="mono" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#9a3412">01 /</tspan><tspan dx="8" class="mono" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#1c1917">SELECTED WORKS</tspan></text>
+  <text x="844" y="258" text-anchor="end" class="mono" font-size="9.2" letter-spacing="1.1" fill="#78716c">CRAFTED FROM SCRATCH</text>
+  <line x1="36" y1="272" x2="844" y2="272" stroke="#e7e2dc" stroke-width="1" />
+  <line x1="440" y1="272" x2="440" y2="660" stroke="#e7e2dc" stroke-width="1" />
+  <line x1="36" y1="466" x2="844" y2="466" stroke="#e7e2dc" stroke-width="1" />
+
   <g>
-    <rect x="604" y="62" width="244" height="138" rx="8" fill="#fffdfa" stroke="#e5dfd7" stroke-width="1" />
-    <text x="622" y="85" class="mono" font-size="10" font-weight="600" letter-spacing="1.2" fill="#78716c">PROFILE SNAPSHOT</text>
-    <circle cx="828" cy="81" r="3.5" fill="#9a3412" />
-    <line x1="620" y1="96" x2="832" y2="96" stroke="#e5dfd7" stroke-width="1" />
-
-    <text x="622" y="118" class="mono" font-size="10.5" fill="#78716c">ORIGINAL REPOS</text>
-    <text x="832" y="118" text-anchor="end" class="mono" font-size="13" font-weight="700" fill="#1c1917">28</text>
-    <line x1="620" y1="128" x2="832" y2="128" stroke="#e5dfd7" stroke-width="1" stroke-dasharray="3 3" />
-
-    <text x="622" y="148" class="mono" font-size="10.5" fill="#78716c">DEEP NOTES</text>
-    <text x="832" y="148" text-anchor="end" class="mono" font-size="13" font-weight="700" fill="#1c1917">36</text>
-    <line x1="620" y1="158" x2="832" y2="158" stroke="#e5dfd7" stroke-width="1" stroke-dasharray="3 3" />
-
-    <text x="622" y="178" class="mono" font-size="10.5" fill="#78716c">STACK</text>
-    <text x="832" y="178" text-anchor="end" class="mono" font-size="10" font-weight="600" fill="#9a3412">Go · Swift · TS · Rust</text>
-  </g>
-
-  <line x1="32" y1="222" x2="848" y2="222" stroke="#e5dfd7" stroke-width="1" />
-
-  <!-- Zone 2: 01 / Selected Works (2x2 Bento Grid) -->
-  <line x1="32" y1="248" x2="52" y2="248" stroke="#9a3412" stroke-width="1.5" />
-  <text x="62" y="252"><tspan class="mono" font-size="11" font-weight="700" letter-spacing="1.2" fill="#9a3412">01 /</tspan><tspan dx="6" class="mono" font-size="11" font-weight="700" letter-spacing="1.2" fill="#1c1917">SELECTED WORKS</tspan><tspan dx="10" class="ui" font-size="12" font-weight="500" fill="#78716c">代表作品与小玩具</tspan></text>
-  <text x="848" y="252" text-anchor="end" class="mono" font-size="10.5" letter-spacing="1.0" fill="#a19a92">CRAFTED FROM SCRATCH</text>
-
-  <g>
-    <rect x="32" y="268" width="400" height="196" rx="8" fill="#fffdfa" stroke="#e5dfd7" stroke-width="1" />
-    <rect x="50" y="282" width="3" height="12" rx="1.5" fill="#9a3412" />
-    <text x="60" y="292" class="ui" font-size="12.5" font-weight="700" fill="#1c1917">音视频与创作工作台</text>
-    <text x="414" y="292" text-anchor="end" class="mono" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#a19a92">CREATIVE WORKBENCHES</text>
-    <line x1="50" y1="304" x2="414" y2="304" stroke="#e5dfd7" stroke-width="1" />
-    <text x="50" y="327" class="mono" font-size="12.5" font-weight="700" fill="#1c1917">Viva</text>
-    <rect x="271" y="314" width="143" height="18" rx="4" fill="#f1ece4" stroke="#e5dfd7" stroke-width="1" />
-    <text x="342.5" y="326.5" text-anchor="middle" class="mono" font-size="10" font-weight="500" fill="#44403c">Rust · GPUI · CoreAI</text>
-    <text x="50" y="346" class="ui" font-size="11.5" font-weight="400" fill="#78716c">macOS 原生 Agent 驱动视频剪辑与创作工作台</text>
-    <line x1="50" y1="356" x2="414" y2="356" stroke="#e5dfd7" stroke-width="1" stroke-dasharray="3 3" />
-    <text x="50" y="377" class="mono" font-size="12.5" font-weight="700" fill="#1c1917">Tacet</text>
-    <rect x="328" y="364" width="86" height="18" rx="4" fill="#f1ece4" stroke="#e5dfd7" stroke-width="1" />
-    <text x="371" y="376.5" text-anchor="middle" class="mono" font-size="10" font-weight="500" fill="#44403c">Rust · GPUI</text>
-    <text x="50" y="396" class="ui" font-size="11.5" font-weight="400" fill="#78716c">实时 WYSIWYM 乐谱编辑器与进程外合成器协议 (TSP)</text>
-    <line x1="50" y1="406" x2="414" y2="406" stroke="#e5dfd7" stroke-width="1" stroke-dasharray="3 3" />
-    <text x="50" y="427" class="mono" font-size="12.5" font-weight="700" fill="#1c1917">singee</text>
-    <rect x="309" y="414" width="105" height="18" rx="4" fill="#f1ece4" stroke="#e5dfd7" stroke-width="1" />
-    <text x="361.5" y="426.5" text-anchor="middle" class="mono" font-size="10" font-weight="500" fill="#44403c">SwiftUI · Rust</text>
-    <text x="50" y="446" class="ui" font-size="11.5" font-weight="400" fill="#78716c">低延迟返听、AI 人声分离与即兴安全修音录音室</text>
+    <text x="36" y="296" class="mono" font-size="9.2" font-weight="700" letter-spacing="1.2" fill="#78716c">CREATIVE &amp; AUDIO WORKBENCHES</text>
+    <circle cx="39.5" cy="321" r="3.5" fill="#8f3f71" />
+    <text x="50" y="325" class="mono" font-size="12.2" font-weight="700" fill="#1c1917">Viva</text>
+    <text x="414" y="325" text-anchor="end" class="mono" font-size="9.5" font-weight="500" fill="#78716c">Rust · GPUI · CoreAI</text>
+    <text x="50" y="343" class="ui" font-size="10.7" font-weight="400" fill="#78716c">Agent-driven native video editing workbench for macOS</text>
+    <line x1="36" y1="355" x2="414" y2="355" stroke="#e7e2dc" stroke-width="1" stroke-dasharray="3 3" />
+    <circle cx="39.5" cy="373" r="3.5" fill="#8f3f71" />
+    <text x="50" y="377" class="mono" font-size="12.2" font-weight="700" fill="#1c1917">Tacet</text>
+    <text x="414" y="377" text-anchor="end" class="mono" font-size="9.5" font-weight="500" fill="#78716c">Rust · GPUI</text>
+    <text x="50" y="395" class="ui" font-size="10.7" font-weight="400" fill="#78716c">Live WYSIWYM sheet music editor with dialects &amp; synth protocol</text>
+    <line x1="36" y1="407" x2="414" y2="407" stroke="#e7e2dc" stroke-width="1" stroke-dasharray="3 3" />
+    <circle cx="39.5" cy="425" r="3.5" fill="#9d0006" />
+    <text x="50" y="429" class="mono" font-size="12.2" font-weight="700" fill="#1c1917">singee</text>
+    <text x="414" y="429" text-anchor="end" class="mono" font-size="9.5" font-weight="500" fill="#78716c">SwiftUI · Rust</text>
+    <text x="50" y="447" class="ui" font-size="10.7" font-weight="400" fill="#78716c">Low-latency singing recorder, AI vocal isolation &amp; improv-safe auto-tune</text>
   </g>
   <g>
-    <rect x="448" y="268" width="400" height="196" rx="8" fill="#fffdfa" stroke="#e5dfd7" stroke-width="1" />
-    <rect x="466" y="282" width="3" height="12" rx="1.5" fill="#9a3412" />
-    <text x="476" y="292" class="ui" font-size="12.5" font-weight="700" fill="#1c1917">原生效率与架构画布</text>
-    <text x="830" y="292" text-anchor="end" class="mono" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#a19a92">NATIVE &amp; VISUAL APPS</text>
-    <line x1="466" y1="304" x2="830" y2="304" stroke="#e5dfd7" stroke-width="1" />
-    <text x="466" y="327" class="mono" font-size="12.5" font-weight="700" fill="#1c1917">Unfurl</text>
-    <rect x="693" y="314" width="137" height="18" rx="4" fill="#f1ece4" stroke="#e5dfd7" stroke-width="1" />
-    <text x="761.5" y="326.5" text-anchor="middle" class="mono" font-size="10" font-weight="500" fill="#44403c">TypeScript · 120fps</text>
-    <text x="466" y="346" class="ui" font-size="11.5" font-weight="400" fill="#78716c">基于 LikeC4 模型的 120fps 原地展开式软件架构画布</text>
-    <line x1="466" y1="356" x2="830" y2="356" stroke="#e5dfd7" stroke-width="1" stroke-dasharray="3 3" />
-    <text x="466" y="377" class="mono" font-size="12.5" font-weight="700" fill="#1c1917">KnowType</text>
-    <rect x="731" y="364" width="99" height="18" rx="4" fill="#f1ece4" stroke="#e5dfd7" stroke-width="1" />
-    <text x="780.5" y="376.5" text-anchor="middle" class="mono" font-size="10" font-weight="500" fill="#44403c">Swift · macOS</text>
-    <text x="466" y="396" class="ui" font-size="11.5" font-weight="400" fill="#78716c">macOS 原生中英混合 AI 智能输入法</text>
-    <line x1="466" y1="406" x2="830" y2="406" stroke="#e5dfd7" stroke-width="1" stroke-dasharray="3 3" />
-    <text x="466" y="427" class="mono" font-size="12.5" font-weight="700" fill="#1c1917">OneReader</text>
-    <rect x="731" y="414" width="99" height="18" rx="4" fill="#f1ece4" stroke="#e5dfd7" stroke-width="1" />
-    <text x="780.5" y="426.5" text-anchor="middle" class="mono" font-size="10" font-weight="500" fill="#44403c">Swift · Apple</text>
-    <text x="466" y="446" class="ui" font-size="11.5" font-weight="400" fill="#78716c">支持快照归档与证据溯源 AI 阅读路径的全平台阅读器</text>
+    <text x="466" y="296" class="mono" font-size="9.2" font-weight="700" letter-spacing="1.2" fill="#78716c">NATIVE APPS &amp; ARCHITECTURE</text>
+    <circle cx="469.5" cy="321" r="3.5" fill="#b57614" />
+    <text x="480" y="325" class="mono" font-size="12.2" font-weight="700" fill="#1c1917">Unfurl</text>
+    <text x="844" y="325" text-anchor="end" class="mono" font-size="9.5" font-weight="500" fill="#78716c">TypeScript · 120fps</text>
+    <text x="480" y="343" class="ui" font-size="10.7" font-weight="400" fill="#78716c">In-place unfurling architecture canvas on LikeC4 &amp; 120fps morph</text>
+    <line x1="466" y1="355" x2="844" y2="355" stroke="#e7e2dc" stroke-width="1" stroke-dasharray="3 3" />
+    <circle cx="469.5" cy="373" r="3.5" fill="#9d0006" />
+    <text x="480" y="377" class="mono" font-size="12.2" font-weight="700" fill="#1c1917">KnowType</text>
+    <text x="844" y="377" text-anchor="end" class="mono" font-size="9.5" font-weight="500" fill="#78716c">Swift · macOS</text>
+    <text x="480" y="395" class="ui" font-size="10.7" font-weight="400" fill="#78716c">Native bilingual AI input method built from scratch for macOS</text>
+    <line x1="466" y1="407" x2="844" y2="407" stroke="#e7e2dc" stroke-width="1" stroke-dasharray="3 3" />
+    <circle cx="469.5" cy="425" r="3.5" fill="#9d0006" />
+    <text x="480" y="429" class="mono" font-size="12.2" font-weight="700" fill="#1c1917">OneReader</text>
+    <text x="844" y="429" text-anchor="end" class="mono" font-size="9.5" font-weight="500" fill="#78716c">Swift · Apple</text>
+    <text x="480" y="447" class="ui" font-size="10.7" font-weight="400" fill="#78716c">Apple reader with managed snapshots &amp; evidence-grounded AI paths</text>
   </g>
   <g>
-    <rect x="32" y="480" width="400" height="196" rx="8" fill="#fffdfa" stroke="#e5dfd7" stroke-width="1" />
-    <rect x="50" y="494" width="3" height="12" rx="1.5" fill="#9a3412" />
-    <text x="60" y="504" class="ui" font-size="12.5" font-weight="700" fill="#1c1917">Agent 系统与研发基建</text>
-    <text x="414" y="504" text-anchor="end" class="mono" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#a19a92">AGENTIC INFRA &amp; CLI</text>
-    <line x1="50" y1="516" x2="414" y2="516" stroke="#e5dfd7" stroke-width="1" />
-    <text x="50" y="539" class="mono" font-size="12.5" font-weight="700" fill="#1c1917">teamie</text>
-    <rect x="309" y="526" width="105" height="18" rx="4" fill="#f1ece4" stroke="#e5dfd7" stroke-width="1" />
-    <text x="361.5" y="538.5" text-anchor="middle" class="mono" font-size="10" font-weight="500" fill="#44403c">Go · CloudWeGo</text>
-    <text x="50" y="558" class="ui" font-size="11.5" font-weight="400" fill="#78716c">Agent 原生 IM 平台（含狼人杀 / 阿瓦隆人机同局博弈）</text>
-    <line x1="50" y1="568" x2="414" y2="568" stroke="#e5dfd7" stroke-width="1" stroke-dasharray="3 3" />
-    <text x="50" y="589" class="mono" font-size="12.5" font-weight="700" fill="#1c1917">llm2zeta</text>
-    <rect x="315" y="576" width="99" height="18" rx="4" fill="#f1ece4" stroke="#e5dfd7" stroke-width="1" />
-    <text x="364.5" y="588.5" text-anchor="middle" class="mono" font-size="10" font-weight="500" fill="#44403c">Go · Homebrew</text>
-    <text x="50" y="608" class="ui" font-size="11.5" font-weight="400" fill="#78716c">连接 Zed Edit Predictions (Zeta) 与通用 LLM 桥接层</text>
-    <line x1="50" y1="618" x2="414" y2="618" stroke="#e5dfd7" stroke-width="1" stroke-dasharray="3 3" />
-    <text x="50" y="639" class="mono" font-size="12.5" font-weight="700" fill="#1c1917">starxo · knote · shadiff</text>
-    <rect x="385" y="626" width="29" height="18" rx="4" fill="#f1ece4" stroke="#e5dfd7" stroke-width="1" />
-    <text x="399.5" y="638.5" text-anchor="middle" class="mono" font-size="10" font-weight="500" fill="#44403c">Go</text>
-    <text x="50" y="658" class="ui" font-size="11.5" font-weight="400" fill="#78716c">AI 编码桌面沙箱 · 本地知识 TUI · 影子流量语义比对</text>
+    <text x="36" y="490" class="mono" font-size="9.2" font-weight="700" letter-spacing="1.2" fill="#78716c">AGENTIC INFRA &amp; DEV TOOLING</text>
+    <circle cx="39.5" cy="515" r="3.5" fill="#076678" />
+    <text x="50" y="519" class="mono" font-size="12.2" font-weight="700" fill="#1c1917">teamie</text>
+    <text x="414" y="519" text-anchor="end" class="mono" font-size="9.5" font-weight="500" fill="#78716c">Go · CloudWeGo</text>
+    <text x="50" y="537" class="ui" font-size="10.7" font-weight="400" fill="#78716c">Agent-native IM platform with dual-channel MCP social deduction apps</text>
+    <line x1="36" y1="549" x2="414" y2="549" stroke="#e7e2dc" stroke-width="1" stroke-dasharray="3 3" />
+    <circle cx="39.5" cy="567" r="3.5" fill="#076678" />
+    <text x="50" y="571" class="mono" font-size="12.2" font-weight="700" fill="#1c1917">llm2zeta</text>
+    <text x="414" y="571" text-anchor="end" class="mono" font-size="9.5" font-weight="500" fill="#78716c">Go · Homebrew</text>
+    <text x="50" y="589" class="ui" font-size="10.7" font-weight="400" fill="#78716c">Lightweight bridge from Zed Edit Predictions to LLM endpoints</text>
+    <line x1="36" y1="601" x2="414" y2="601" stroke="#e7e2dc" stroke-width="1" stroke-dasharray="3 3" />
+    <circle cx="39.5" cy="619" r="3.5" fill="#076678" />
+    <text x="50" y="623" class="mono" font-size="12.2" font-weight="700" fill="#1c1917">starxo · knote · shadiff</text>
+    <text x="414" y="623" text-anchor="end" class="mono" font-size="9.5" font-weight="500" fill="#78716c">Go</text>
+    <text x="50" y="641" class="ui" font-size="10.7" font-weight="400" fill="#78716c">Agent sandbox, local knowledge TUI &amp; shadow-traffic semantic diff</text>
   </g>
   <g>
-    <rect x="448" y="480" width="400" height="196" rx="8" fill="#fffdfa" stroke="#e5dfd7" stroke-width="1" />
-    <rect x="466" y="494" width="3" height="12" rx="1.5" fill="#9a3412" />
-    <text x="476" y="504" class="ui" font-size="12.5" font-weight="700" fill="#1c1917">闲暇小玩具</text>
-    <text x="830" y="504" text-anchor="end" class="mono" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#a19a92">SIDE TOYS</text>
-    <line x1="466" y1="516" x2="830" y2="516" stroke="#e5dfd7" stroke-width="1" />
-    <text x="466" y="539" class="mono" font-size="12.5" font-weight="700" fill="#1c1917">shards-and-silver</text>
-    <rect x="693" y="526" width="137" height="18" rx="4" fill="#f1ece4" stroke="#e5dfd7" stroke-width="1" />
-    <text x="761.5" y="538.5" text-anchor="middle" class="mono" font-size="10" font-weight="500" fill="#44403c">Zig · Vulkan · Jolt</text>
-    <text x="466" y="558" class="ui" font-size="11.5" font-weight="400" fill="#78716c">从零手搓的 Zig + Vulkan 3D 渲染与物理沙盒小玩具</text>
-    <line x1="466" y1="568" x2="830" y2="568" stroke="#e5dfd7" stroke-width="1" stroke-dasharray="3 3" />
-    <text x="466" y="589" class="mono" font-size="12.5" font-weight="700" fill="#1c1917">zaggy</text>
-    <rect x="795" y="576" width="35" height="18" rx="4" fill="#f1ece4" stroke="#e5dfd7" stroke-width="1" />
-    <text x="812.5" y="588.5" text-anchor="middle" class="mono" font-size="10" font-weight="500" fill="#44403c">Zig</text>
-    <text x="466" y="608" class="ui" font-size="11.5" font-weight="400" fill="#78716c">纯 Zig 从零编写的迷你传送带与逻辑工厂小游戏</text>
-    <line x1="466" y1="618" x2="830" y2="618" stroke="#e5dfd7" stroke-width="1" stroke-dasharray="3 3" />
-    <text x="466" y="639" class="mono" font-size="12.5" font-weight="700" fill="#1c1917">drop2empire</text>
-    <rect x="750" y="626" width="80" height="18" rx="4" fill="#f1ece4" stroke="#e5dfd7" stroke-width="1" />
-    <text x="790" y="638.5" text-anchor="middle" class="mono" font-size="10" font-weight="500" fill="#44403c">TypeScript</text>
-    <text x="466" y="658" class="ui" font-size="11.5" font-weight="400" fill="#78716c">滴水成城 — 网页增量策略、现货撮合与图博弈小游戏</text>
+    <text x="466" y="490" class="mono" font-size="9.2" font-weight="700" letter-spacing="1.2" fill="#78716c">SIDE TOYS &amp; TINKERING</text>
+    <circle cx="469.5" cy="515" r="3.5" fill="#79740e" />
+    <text x="480" y="519" class="mono" font-size="12.2" font-weight="700" fill="#1c1917">shards-and-silver</text>
+    <text x="844" y="519" text-anchor="end" class="mono" font-size="9.5" font-weight="500" fill="#78716c">Zig · Vulkan · Jolt</text>
+    <text x="480" y="537" class="ui" font-size="10.7" font-weight="400" fill="#78716c">Scratch-built 3D Vulkan renderer and Jolt physics sandbox toy</text>
+    <line x1="466" y1="549" x2="844" y2="549" stroke="#e7e2dc" stroke-width="1" stroke-dasharray="3 3" />
+    <circle cx="469.5" cy="567" r="3.5" fill="#79740e" />
+    <text x="480" y="571" class="mono" font-size="12.2" font-weight="700" fill="#1c1917">zaggy</text>
+    <text x="844" y="571" text-anchor="end" class="mono" font-size="9.5" font-weight="500" fill="#78716c">Zig</text>
+    <text x="480" y="589" class="ui" font-size="10.7" font-weight="400" fill="#78716c">Miniature conveyor-belt and logic factory game written in pure Zig</text>
+    <line x1="466" y1="601" x2="844" y2="601" stroke="#e7e2dc" stroke-width="1" stroke-dasharray="3 3" />
+    <circle cx="469.5" cy="619" r="3.5" fill="#b57614" />
+    <text x="480" y="623" class="mono" font-size="12.2" font-weight="700" fill="#1c1917">drop2empire</text>
+    <text x="844" y="623" text-anchor="end" class="mono" font-size="9.5" font-weight="500" fill="#78716c">TypeScript</text>
+    <text x="480" y="641" class="ui" font-size="10.7" font-weight="400" fill="#78716c">Incremental strategy, spot-exchange &amp; graph warfare browser toy</text>
   </g>
 
-  <line x1="32" y1="694" x2="848" y2="694" stroke="#e5dfd7" stroke-width="1" />
+  <line x1="36" y1="660" x2="844" y2="660" stroke="#e7e2dc" stroke-width="1" />
 
-  <!-- Zone 3 Left: 02 / Latest Writing -->
-  <line x1="32" y1="718" x2="52" y2="718" stroke="#9a3412" stroke-width="1.5" />
-  <text x="62" y="722"><tspan class="mono" font-size="11" font-weight="700" letter-spacing="1.2" fill="#9a3412">02 /</tspan><tspan dx="6" class="mono" font-size="11" font-weight="700" letter-spacing="1.2" fill="#1c1917">LATEST WRITING</tspan><tspan dx="10" class="ui" font-size="12" font-weight="500" fill="#78716c">博客最新精读</tspan></text>
-  <text x="512" y="722" text-anchor="end" class="mono" font-size="10" letter-spacing="0.8" fill="#a19a92">RSS AUTO-SYNC</text>
+  <!-- Zone 3: Open 2-Column Split (02 / Latest Writing & 03 / Stack & Focus) -->
+  <text x="36" y="690"><tspan class="mono" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#9a3412">02 /</tspan><tspan dx="8" class="mono" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#1c1917">LATEST WRITING</tspan></text>
+  <text x="496" y="690" text-anchor="end" class="mono" font-size="9.2" letter-spacing="1.0" fill="#78716c">RSS AUTO-SYNC</text>
+
+  <text x="552" y="690"><tspan class="mono" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#9a3412">03 /</tspan><tspan dx="8" class="mono" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#1c1917">STACK &amp; FOCUS</tspan></text>
+  <text x="844" y="690" text-anchor="end" class="mono" font-size="9.2" letter-spacing="1.0" fill="#78716c">NON-FORK</text>
+
+  <line x1="36" y1="704" x2="844" y2="704" stroke="#e7e2dc" stroke-width="1" />
+  <line x1="524" y1="660" x2="524" y2="920" stroke="#e7e2dc" stroke-width="1" />
 
   <g>
-    <rect x="32" y="736" width="480" height="252" rx="8" fill="#fffdfa" stroke="#e5dfd7" stroke-width="1" />
-    <text x="50" y="769" class="mono" font-size="10.5" font-weight="600" fill="#9a3412">2026-12-13</text>
-    <text x="128" y="769" class="ui" font-size="11.8" font-weight="600" fill="#1c1917">从 TCP、UDP 到 QUIC：传输协议的设计演进与自建协议思考</text>
-    <line x1="50" y1="787" x2="494" y2="787" stroke="#e5dfd7" stroke-width="1" stroke-dasharray="3 3" />
-    <text x="50" y="816" class="mono" font-size="10.5" font-weight="400" fill="#a19a92">2026-10-27</text>
-    <text x="128" y="816" class="ui" font-size="11.8" font-weight="400" fill="#44403c">Claude Code 精读：工具证据、上下文工程与减少模型幻觉的设计</text>
-    <line x1="50" y1="834" x2="494" y2="834" stroke="#e5dfd7" stroke-width="1" stroke-dasharray="3 3" />
-    <text x="50" y="863" class="mono" font-size="10.5" font-weight="400" fill="#a19a92">2026-08-24</text>
-    <text x="128" y="863" class="ui" font-size="11.8" font-weight="400" fill="#44403c">TrustMark 论文精读：任意分辨率图像水印、频谱损失与可重水印…</text>
-    <line x1="50" y1="881" x2="494" y2="881" stroke="#e5dfd7" stroke-width="1" stroke-dasharray="3 3" />
-    <text x="50" y="910" class="mono" font-size="10.5" font-weight="400" fill="#a19a92">2026-07-22</text>
-    <text x="128" y="910" class="ui" font-size="11.8" font-weight="400" fill="#44403c">SUFLECA 论文精读：大规模 NOC 特征学习、几何一致匹配与零…</text>
-    <line x1="50" y1="928" x2="494" y2="928" stroke="#e5dfd7" stroke-width="1" stroke-dasharray="3 3" />
-    <text x="50" y="957" class="mono" font-size="10.5" font-weight="400" fill="#a19a92">2026-07-20</text>
-    <text x="128" y="957" class="ui" font-size="11.8" font-weight="400" fill="#44403c">Neo4j 源码精读：属性图、Cypher 查询引擎、事务存储与图数据…</text>
+    <text x="36" y="735" class="mono" font-size="10" font-weight="600" fill="#9a3412">2026-12-13</text>
+    <text x="114" y="735" class="ui" font-size="11.4" font-weight="600" fill="#1c1917">TCP &amp; UDP to QUIC: Transport Evolution &amp; Custom Protocols</text>
+    <line x1="36" y1="752" x2="496" y2="752" stroke="#e7e2dc" stroke-width="1" stroke-dasharray="3 3" />
+    <text x="36" y="776" class="mono" font-size="10" font-weight="400" fill="#78716c">2026-10-27</text>
+    <text x="114" y="776" class="ui" font-size="11.4" font-weight="400" fill="#44403c">Inside Claude Code: Tool Grounding &amp; Hallucination Control</text>
+    <line x1="36" y1="793" x2="496" y2="793" stroke="#e7e2dc" stroke-width="1" stroke-dasharray="3 3" />
+    <text x="36" y="817" class="mono" font-size="10" font-weight="400" fill="#78716c">2026-08-24</text>
+    <text x="114" y="817" class="ui" font-size="11.4" font-weight="400" fill="#44403c">TrustMark: Arbitrary-Resolution Watermarking &amp; Spectral Loss</text>
+    <line x1="36" y1="834" x2="496" y2="834" stroke="#e7e2dc" stroke-width="1" stroke-dasharray="3 3" />
+    <text x="36" y="858" class="mono" font-size="10" font-weight="400" fill="#78716c">2026-07-22</text>
+    <text x="114" y="858" class="ui" font-size="11.4" font-weight="400" fill="#44403c">SUFLECA: NOC Feature Learning &amp; Zero-Shot 9D CAD Alignment</text>
+    <line x1="36" y1="875" x2="496" y2="875" stroke="#e7e2dc" stroke-width="1" stroke-dasharray="3 3" />
+    <text x="36" y="899" class="mono" font-size="10" font-weight="400" fill="#78716c">2026-07-20</text>
+    <text x="114" y="899" class="ui" font-size="11.4" font-weight="400" fill="#44403c">Neo4j Internals: Property Graph, Cypher &amp; Transactional Storage</text>
   </g>
 
-  <!-- Zone 3 Right: 03 / Stack & Focus -->
-  <line x1="528" y1="718" x2="548" y2="718" stroke="#9a3412" stroke-width="1.5" />
-  <text x="558" y="722"><tspan class="mono" font-size="11" font-weight="700" letter-spacing="1.2" fill="#9a3412">03 /</tspan><tspan dx="6" class="mono" font-size="11" font-weight="700" letter-spacing="1.2" fill="#1c1917">STACK &amp; FOCUS</tspan></text>
-  <text x="848" y="722" text-anchor="end" class="mono" font-size="10" letter-spacing="0.8" fill="#a19a92">NON-FORK</text>
-
   <g>
-    <rect x="528" y="736" width="320" height="252" rx="8" fill="#fffdfa" stroke="#e5dfd7" stroke-width="1" />
-    <rect x="546" y="754" width="284" height="8" rx="4" fill="#f1ece4" />
+    <rect x="552" y="720" width="292" height="6" rx="3" fill="#f0ede8" />
     <g clip-path="url(#stack-bar-clip)">
-      <rect x="546.00" y="754" width="76.59" height="8" fill="#076678" />
-      <rect x="624.09" y="754" width="69.09" height="8" fill="#9d0006" />
-      <rect x="694.68" y="754" width="49.83" height="8" fill="#b57614" />
-      <rect x="746.01" y="754" width="39.55" height="8" fill="#8f3f71" />
-      <rect x="787.06" y="754" width="17.19" height="8" fill="#427b58" />
-      <rect x="805.75" y="754" width="5.10" height="8" fill="#79740e" />
-      <rect x="812.35" y="754" width="17.65" height="8" fill="#a8a29e" />
+      <rect x="552.00" y="720" width="78.81" height="6" fill="#076678" />
+      <rect x="632.31" y="720" width="71.10" height="6" fill="#9d0006" />
+      <rect x="704.91" y="720" width="51.27" height="6" fill="#b57614" />
+      <rect x="757.68" y="720" width="40.70" height="6" fill="#8f3f71" />
+      <rect x="799.88" y="720" width="17.69" height="6" fill="#427b58" />
+      <rect x="819.07" y="720" width="5.25" height="6" fill="#79740e" />
+      <rect x="825.82" y="720" width="18.18" height="6" fill="#a8a29e" />
     </g>
-    <circle cx="551" cy="778" r="4" fill="#076678" />
-    <text x="562" y="782" class="mono" font-size="11.5" font-weight="700" fill="#1c1917">Go</text>
-    <text x="644" y="782" class="mono" font-size="10.5" font-weight="400" fill="#78716c">6 repos</text>
-    <rect x="702" y="776" width="72" height="4" rx="2" fill="#f1ece4" />
-    <rect x="702" y="776" width="72" height="4" rx="2" fill="#076678" />
-    <text x="830" y="782" text-anchor="end" class="mono" font-size="11" font-weight="500" fill="#44403c">27.8%</text>
-    <circle cx="551" cy="799" r="4" fill="#9d0006" />
-    <text x="562" y="803" class="mono" font-size="11.5" font-weight="700" fill="#1c1917">Swift</text>
-    <text x="644" y="803" class="mono" font-size="10.5" font-weight="400" fill="#78716c">4 repos</text>
-    <rect x="702" y="797" width="72" height="4" rx="2" fill="#f1ece4" />
-    <rect x="702" y="797" width="65" height="4" rx="2" fill="#9d0006" />
-    <text x="830" y="803" text-anchor="end" class="mono" font-size="11" font-weight="500" fill="#44403c">25.1%</text>
-    <circle cx="551" cy="820" r="4" fill="#b57614" />
-    <text x="562" y="824" class="mono" font-size="11.5" font-weight="700" fill="#1c1917">TypeScript</text>
-    <text x="644" y="824" class="mono" font-size="10.5" font-weight="400" fill="#78716c">5 repos</text>
-    <rect x="702" y="818" width="72" height="4" rx="2" fill="#f1ece4" />
-    <rect x="702" y="818" width="47" height="4" rx="2" fill="#b57614" />
-    <text x="830" y="824" text-anchor="end" class="mono" font-size="11" font-weight="500" fill="#44403c">18.1%</text>
-    <circle cx="551" cy="841" r="4" fill="#8f3f71" />
-    <text x="562" y="845" class="mono" font-size="11.5" font-weight="700" fill="#1c1917">Rust</text>
-    <text x="644" y="845" class="mono" font-size="10.5" font-weight="400" fill="#78716c">3 repos</text>
-    <rect x="702" y="839" width="72" height="4" rx="2" fill="#f1ece4" />
-    <rect x="702" y="839" width="37" height="4" rx="2" fill="#8f3f71" />
-    <text x="830" y="845" text-anchor="end" class="mono" font-size="11" font-weight="500" fill="#44403c">14.4%</text>
-    <circle cx="551" cy="862" r="4" fill="#427b58" />
-    <text x="562" y="866" class="mono" font-size="11.5" font-weight="700" fill="#1c1917">Python</text>
-    <text x="644" y="866" class="mono" font-size="10.5" font-weight="400" fill="#78716c">4 repos</text>
-    <rect x="702" y="860" width="72" height="4" rx="2" fill="#f1ece4" />
-    <rect x="702" y="860" width="16" height="4" rx="2" fill="#427b58" />
-    <text x="830" y="866" text-anchor="end" class="mono" font-size="11" font-weight="500" fill="#44403c">6.3%</text>
-    <circle cx="551" cy="883" r="4" fill="#79740e" />
-    <text x="562" y="887" class="mono" font-size="11.5" font-weight="700" fill="#1c1917">Zig</text>
-    <text x="644" y="887" class="mono" font-size="10.5" font-weight="400" fill="#78716c">2 repos</text>
-    <rect x="702" y="881" width="72" height="4" rx="2" fill="#f1ece4" />
-    <rect x="702" y="881" width="6" height="4" rx="2" fill="#79740e" />
-    <text x="830" y="887" text-anchor="end" class="mono" font-size="11" font-weight="500" fill="#44403c">1.9%</text>
-    <line x1="546" y1="904" x2="830" y2="904" stroke="#e5dfd7" stroke-width="1" />
-    <rect x="546" y="918" width="138" height="22" rx="4" fill="#f1ece4" stroke="#e5dfd7" stroke-width="1" />
-    <text x="615" y="932.5" text-anchor="middle" class="mono" font-size="9.8" font-weight="500" fill="#44403c">Agent &amp; Multi-Turn RL</text>
-    <rect x="692" y="918" width="138" height="22" rx="4" fill="#f1ece4" stroke="#e5dfd7" stroke-width="1" />
-    <text x="761" y="932.5" text-anchor="middle" class="mono" font-size="9.8" font-weight="500" fill="#44403c">3D Vision &amp; Scene Gen</text>
-    <rect x="546" y="948" width="138" height="22" rx="4" fill="#f1ece4" stroke="#e5dfd7" stroke-width="1" />
-    <text x="615" y="962.5" text-anchor="middle" class="mono" font-size="9.8" font-weight="500" fill="#44403c">Neural Audio &amp; GPUI</text>
-    <rect x="692" y="948" width="138" height="22" rx="4" fill="#f1ece4" stroke="#e5dfd7" stroke-width="1" />
-    <text x="761" y="962.5" text-anchor="middle" class="mono" font-size="9.8" font-weight="500" fill="#44403c">Retrieval &amp; Ranking</text>
+    <circle cx="555.5" cy="744.5" r="3.5" fill="#076678" />
+    <text x="567" y="748" class="mono" font-size="11" font-weight="700" fill="#1c1917">Go</text>
+    <text x="648" y="748" class="mono" font-size="9.8" font-weight="400" fill="#78716c">6 repos</text>
+    <rect x="710" y="742.5" width="78" height="4" rx="2" fill="#f0ede8" />
+    <rect x="710" y="742.5" width="78" height="4" rx="2" fill="#076678" />
+    <text x="844" y="748" text-anchor="end" class="mono" font-size="10.4" font-weight="500" fill="#44403c">27.8%</text>
+    <circle cx="555.5" cy="765.5" r="3.5" fill="#9d0006" />
+    <text x="567" y="769" class="mono" font-size="11" font-weight="700" fill="#1c1917">Swift</text>
+    <text x="648" y="769" class="mono" font-size="9.8" font-weight="400" fill="#78716c">4 repos</text>
+    <rect x="710" y="763.5" width="78" height="4" rx="2" fill="#f0ede8" />
+    <rect x="710" y="763.5" width="70" height="4" rx="2" fill="#9d0006" />
+    <text x="844" y="769" text-anchor="end" class="mono" font-size="10.4" font-weight="500" fill="#44403c">25.1%</text>
+    <circle cx="555.5" cy="786.5" r="3.5" fill="#b57614" />
+    <text x="567" y="790" class="mono" font-size="11" font-weight="700" fill="#1c1917">TypeScript</text>
+    <text x="648" y="790" class="mono" font-size="9.8" font-weight="400" fill="#78716c">5 repos</text>
+    <rect x="710" y="784.5" width="78" height="4" rx="2" fill="#f0ede8" />
+    <rect x="710" y="784.5" width="51" height="4" rx="2" fill="#b57614" />
+    <text x="844" y="790" text-anchor="end" class="mono" font-size="10.4" font-weight="500" fill="#44403c">18.1%</text>
+    <circle cx="555.5" cy="807.5" r="3.5" fill="#8f3f71" />
+    <text x="567" y="811" class="mono" font-size="11" font-weight="700" fill="#1c1917">Rust</text>
+    <text x="648" y="811" class="mono" font-size="9.8" font-weight="400" fill="#78716c">3 repos</text>
+    <rect x="710" y="805.5" width="78" height="4" rx="2" fill="#f0ede8" />
+    <rect x="710" y="805.5" width="40" height="4" rx="2" fill="#8f3f71" />
+    <text x="844" y="811" text-anchor="end" class="mono" font-size="10.4" font-weight="500" fill="#44403c">14.4%</text>
+    <circle cx="555.5" cy="828.5" r="3.5" fill="#427b58" />
+    <text x="567" y="832" class="mono" font-size="11" font-weight="700" fill="#1c1917">Python</text>
+    <text x="648" y="832" class="mono" font-size="9.8" font-weight="400" fill="#78716c">4 repos</text>
+    <rect x="710" y="826.5" width="78" height="4" rx="2" fill="#f0ede8" />
+    <rect x="710" y="826.5" width="18" height="4" rx="2" fill="#427b58" />
+    <text x="844" y="832" text-anchor="end" class="mono" font-size="10.4" font-weight="500" fill="#44403c">6.3%</text>
+    <circle cx="555.5" cy="849.5" r="3.5" fill="#79740e" />
+    <text x="567" y="853" class="mono" font-size="11" font-weight="700" fill="#1c1917">Zig</text>
+    <text x="648" y="853" class="mono" font-size="9.8" font-weight="400" fill="#78716c">2 repos</text>
+    <rect x="710" y="847.5" width="78" height="4" rx="2" fill="#f0ede8" />
+    <rect x="710" y="847.5" width="5" height="4" rx="2" fill="#79740e" />
+    <text x="844" y="853" text-anchor="end" class="mono" font-size="10.4" font-weight="500" fill="#44403c">1.9%</text>
+    <line x1="552" y1="868" x2="844" y2="868" stroke="#e7e2dc" stroke-width="1" stroke-dasharray="3 3" />
+    <text x="552" y="885" class="mono" font-size="9.6" font-weight="500" fill="#78716c">Agentic RL  ·  3D Vision &amp; Scene Gen</text>
+    <text x="552" y="901" class="mono" font-size="9.6" font-weight="500" fill="#78716c">Neural Audio  ·  Retrieval &amp; Ranking</text>
   </g>
 
-  <!-- Zone 4: Colophon -->
-  <line x1="32" y1="1006" x2="848" y2="1006" stroke="#e5dfd7" stroke-width="1" />
-  <text x="32" y="1031" class="mono" font-size="11"><tspan fill="#9a3412" font-weight="700">$</tspan><tspan dx="6" fill="#44403c">brew install zzqDeco/tap/llm2zeta</tspan></text>
-  <text x="848" y="1031" text-anchor="end" class="mono" font-size="11"><tspan fill="#44403c">zzqdeco.github.io</tspan><tspan dx="8" fill="#a19a92">·</tspan><tspan dx="8" fill="#78716c">thermotics@icloud.com</tspan></text>
+  <!-- Colophon Footer -->
+  <line x1="36" y1="920" x2="844" y2="920" stroke="#e7e2dc" stroke-width="1" />
+  <text x="36" y="946" class="mono" font-size="10.8"><tspan fill="#9a3412" font-weight="700">$</tspan><tspan dx="6" fill="#44403c">brew install zzqDeco/tap/llm2zeta</tspan></text>
+  <text x="844" y="946" text-anchor="end" class="mono" font-size="10.5"><tspan fill="#44403c">zzqdeco.github.io</tspan><tspan dx="8" fill="#a8a29e">·</tspan><tspan dx="8" fill="#9a3412" font-weight="500">thermotics@icloud.com</tspan></text>
 
-  <!-- Crisp outer border -->
-  <rect x="0.5" y="0.5" width="879" height="1047" rx="12" fill="none" stroke="#d5cec4" stroke-width="1" />
+  <!-- Subtle outer sheet border -->
+  <rect x="0.5" y="0.5" width="879" height="963" rx="10" fill="none" stroke="#d6d0c8" stroke-width="1" />
 </svg>
