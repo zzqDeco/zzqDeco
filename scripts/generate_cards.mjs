@@ -26,21 +26,19 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ASSETS_DIR = path.resolve(__dirname, '..', 'assets');
 
 const SHEET_W = 880;
-const SHEET_H = 948;
-const MARGIN_X = 36;
+const SHEET_H = 868;
+const MARGIN_X = 4;
 const CONTENT_LEFT = MARGIN_X;
-const CONTENT_RIGHT = SHEET_W - MARGIN_X; // 844
+const CONTENT_RIGHT = SHEET_W - MARGIN_X; // 876
 
 const THEMES = {
   light: {
-    bgCanvas: '#faf8f5',
-    bgInset: '#f0ede8',
-    fg: '#1c1917',
-    fgSoft: '#44403c',
-    fgMuted: '#78716c',
-    fgFaint: '#a8a29e',
-    line: '#e7e2dc',
-    lineStrong: '#d6d0c8',
+    bgInset: '#eff2f5',
+    fg: '#1f2328',
+    fgSoft: '#424a53',
+    fgMuted: '#656d76',
+    fgFaint: '#8c959f',
+    line: '#e6eaef',
     terra: '#9a3412',
     langColors: {
       Go: '#076678',
@@ -51,22 +49,20 @@ const THEMES = {
       Zig: '#79740e',
       JavaScript: '#b57614',
       'C++': '#9d0006',
-      C: '#78716c',
+      C: '#656d76',
       Kotlin: '#8f3f71',
       Ruby: '#9d0006',
       Shell: '#427b58',
-      Other: '#a8a29e',
+      Other: '#8c959f',
     },
   },
   dark: {
-    bgCanvas: '#161514',
-    bgInset: '#201e1c',
-    fg: '#e8e4e0',
-    fgSoft: '#c9c3bd',
-    fgMuted: '#8f8880',
-    fgFaint: '#615b55',
-    line: '#2e2b28',
-    lineStrong: '#3d3935',
+    bgInset: '#161b22',
+    fg: '#e6edf3',
+    fgSoft: '#c9d1d9',
+    fgMuted: '#8b949e',
+    fgFaint: '#6e7681',
+    line: '#21262d',
     terra: '#e3986d',
     langColors: {
       Go: '#83a598',
@@ -77,11 +73,11 @@ const THEMES = {
       Zig: '#a9b665',
       JavaScript: '#d8a657',
       'C++': '#ea6962',
-      C: '#8f8880',
+      C: '#8b949e',
       Kotlin: '#d3869b',
       Ruby: '#ea6962',
       Shell: '#89b482',
-      Other: '#615b55',
+      Other: '#6e7681',
     },
   },
 };
@@ -573,7 +569,7 @@ function renderWorkQuadrant(quad, t) {
   const colGutter = 24;
   const colLeft = quad.col === 0 ? CONTENT_LEFT : centerX + colGutter;
   const colRight = quad.col === 0 ? centerX - colGutter : CONTENT_RIGHT;
-  const topY = quad.row === 0 ? 260 : 454;
+  const topY = quad.row === 0 ? 192 : 386;
   const textX = colLeft + 14;
   const descMaxPx = colRight - textX - 2;
 
@@ -608,22 +604,22 @@ function renderProfileSvg(mode, data) {
   const t = THEMES[mode];
   const worksMarkup = WORK_QUADRANTS.map((quad) => renderWorkQuadrant(quad, t)).join('\n');
 
-  // Zone 3 geometry: open 2-column split (vertical hairline at x=544)
-  const splitX = 544;
-  const writingRight = splitX - 24; // 520
-  const stackLeft = splitX + 24; // 568
-  const stackRight = CONTENT_RIGHT; // 844
+  // Zone 3 geometry: open 2-column split (vertical hairline at x=564)
+  const splitX = 564;
+  const writingRight = splitX - 24; // 540
+  const stackLeft = splitX + 24; // 588
+  const stackRight = CONTENT_RIGHT; // 876
 
   // Latest 5 blog posts (Left, verbatim RSS titles)
   const postRows = data.latestPosts
     .slice(0, MAX_RSS_POSTS)
     .map((post, idx) => {
-      const baseY = 722 + idx * 41;
+      const baseY = 654 + idx * 41;
       const isLatest = idx === 0;
-      const safeTitle = truncateVisual(post.title, writingRight - 110, 11.8);
+      const safeTitle = truncateVisual(post.title, writingRight - 82, 11.8);
       const lines = [
         `    <text x="${CONTENT_LEFT}" y="${baseY}" class="mono" font-size="11" font-weight="${isLatest ? '600' : '400'}" fill="${isLatest ? t.terra : t.fgMuted}">${escapeXml(post.pubDate)}</text>`,
-        `    <text x="110" y="${baseY}" class="sans" font-size="11.8" font-weight="${isLatest ? '600' : '400'}" fill="${isLatest ? t.fg : t.fgSoft}">${escapeXml(safeTitle)}</text>`,
+        `    <text x="80" y="${baseY}" class="sans" font-size="11.8" font-weight="${isLatest ? '600' : '400'}" fill="${isLatest ? t.fg : t.fgSoft}">${escapeXml(safeTitle)}</text>`,
       ];
       if (idx < MAX_RSS_POSTS - 1) {
         lines.push(
@@ -636,8 +632,8 @@ function renderProfileSvg(mode, data) {
 
   // Stacked language bar (Right)
   const barX = stackLeft;
-  const barY = 708;
-  const barW = stackRight - stackLeft; // 276
+  const barY = 640;
+  const barW = stackRight - stackLeft; // 288
   const barH = 6;
   const segGap = 1.5;
 
@@ -669,17 +665,17 @@ function renderProfileSvg(mode, data) {
   const maxShare = Math.max(...data.topLanguages.map((l) => l.share), 0.01);
   const langRows = data.topLanguages
     .map((lang, idx) => {
-      const baseY = 736 + idx * 21;
+      const baseY = 668 + idx * 21;
       const color = t.langColors[lang.name] ?? t.langColors.Other;
       const pctText = `${(lang.share * 100).toFixed(1)}%`;
       const repoText = `${lang.repoCount} ${lang.repoCount === 1 ? 'repo' : 'repos'}`;
-      const miniFill = Math.max(5, Math.round(68 * (lang.share / maxShare)));
+      const miniFill = Math.max(5, Math.round(74 * (lang.share / maxShare)));
       return [
         `    <circle cx="${stackLeft + 3.8}" cy="${baseY - 4}" r="3.8" fill="${color}" />`,
         `    <text x="${stackLeft + 15}" y="${baseY}" class="sans" font-size="12.5" font-weight="600" fill="${t.fg}">${escapeXml(lang.name)}</text>`,
-        `    <text x="${stackLeft + 94}" y="${baseY}" class="sans" font-size="11.5" font-weight="400" fill="${t.fgMuted}">${escapeXml(repoText)}</text>`,
-        `    <rect x="${stackLeft + 148}" y="${baseY - 5.5}" width="68" height="4" rx="2" fill="${t.bgInset}" />`,
-        `    <rect x="${stackLeft + 148}" y="${baseY - 5.5}" width="${miniFill}" height="4" rx="2" fill="${color}" />`,
+        `    <text x="${stackLeft + 96}" y="${baseY}" class="sans" font-size="11.5" font-weight="400" fill="${t.fgMuted}">${escapeXml(repoText)}</text>`,
+        `    <rect x="${stackLeft + 152}" y="${baseY - 5.5}" width="74" height="4" rx="2" fill="${t.bgInset}" />`,
+        `    <rect x="${stackLeft + 152}" y="${baseY - 5.5}" width="${miniFill}" height="4" rx="2" fill="${color}" />`,
         `    <text x="${stackRight}" y="${baseY}" text-anchor="end" class="mono" font-size="11.5" font-weight="500" fill="${t.fgSoft}">${escapeXml(pctText)}</text>`,
       ].join('\n');
     })
@@ -687,7 +683,7 @@ function renderProfileSvg(mode, data) {
 
   const focusMarkup = FOCUS_LINES.map(
     (line, idx) =>
-      `    <text x="${stackLeft}" y="${873 + idx * 17}" class="sans" font-size="11.5" font-weight="400" fill="${t.fgMuted}">${escapeXml(line)}</text>`,
+      `    <text x="${stackLeft}" y="${804 + idx * 17}" class="sans" font-size="11.5" font-weight="400" fill="${t.fgMuted}">${escapeXml(line)}</text>`,
   ).join('\n');
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${SHEET_W}" height="${SHEET_H}" viewBox="0 0 ${SHEET_W} ${SHEET_H}" role="img" aria-label="zzqDeco — Full-Stack AI Engineer and Researcher Profile">
@@ -702,71 +698,57 @@ function renderProfileSvg(mode, data) {
     }
   </style>
   <defs>
-    <clipPath id="sheet-clip">
-      <rect x="0.5" y="0.5" width="${SHEET_W - 1}" height="${SHEET_H - 1}" rx="10" />
-    </clipPath>
     <clipPath id="stack-bar-clip">
       <rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="3" />
     </clipPath>
   </defs>
 
-  <!-- Pure open warm canvas -->
-  <g clip-path="url(#sheet-clip)">
-    <rect x="0" y="0" width="${SHEET_W}" height="${SHEET_H}" fill="${t.bgCanvas}" />
-  </g>
+  <!-- Zone 1: Hero + Open Right-Hand Snapshot (transparent, native to GitHub README frame) -->
+  <text x="${CONTENT_LEFT}" y="22" class="sans" font-size="12.5" font-weight="500" fill="${t.fgMuted}">Full-Stack AI Engineer &amp; Researcher<tspan dx="8" fill="${t.fgFaint}">·</tspan><tspan dx="8" fill="${t.fgMuted}">SENGINE.ai</tspan><tspan dx="8" fill="${t.fgFaint}">·</tspan><tspan dx="8" fill="${t.fgMuted}">Shenzhen, CN</tspan></text>
+  <text x="${CONTENT_LEFT}" y="62" class="sans" font-size="30" font-weight="600" letter-spacing="-0.6" fill="${t.fg}">Tech &amp; Life for&#160;<tspan fill="${t.terra}">Future.</tspan></text>
 
-  <!-- Masthead -->
-  <text x="${CONTENT_LEFT}" y="33"><tspan class="mono" font-size="11.5" fill="${t.terra}" font-weight="600">$ whoami</tspan><tspan dx="8" class="sans" font-size="12" fill="${t.fgFaint}">/</tspan><tspan dx="8" class="sans" font-size="12.5" fill="${t.fg}" font-weight="600">@zzqDeco</tspan></text>
-  <text x="${CONTENT_RIGHT}" y="33" text-anchor="end" class="sans" font-size="12"><tspan fill="${t.fgMuted}">SENGINE.ai</tspan><tspan dx="7" fill="${t.fgFaint}">·</tspan><tspan dx="7" fill="${t.fgMuted}">Shenzhen, CN</tspan><tspan dx="7" fill="${t.fgFaint}">·</tspan><tspan dx="7" fill="${t.fgSoft}" font-weight="500">zzqdeco.github.io</tspan><tspan dx="7" fill="${t.fgFaint}">·</tspan><tspan dx="7" fill="${t.terra}" font-weight="500">thermotics@icloud.com</tspan></text>
-  <line x1="${CONTENT_LEFT}" y1="52" x2="${CONTENT_RIGHT}" y2="52" stroke="${t.line}" stroke-width="1" />
-  <line x1="${CONTENT_LEFT}" y1="52" x2="${CONTENT_LEFT + 36}" y2="52" stroke="${t.terra}" stroke-width="2" />
+  <line x1="${CONTENT_LEFT}" y1="84" x2="${CONTENT_LEFT}" y2="122" stroke="${t.terra}" stroke-width="2" />
+  <text x="${CONTENT_LEFT + 14}" y="96" class="sans" font-size="13.5" font-weight="600" fill="${t.fgSoft}">Building only what I truly wanna build.</text>
+  <text x="${CONTENT_LEFT + 14}" y="118" class="sans" font-size="12.2" font-weight="400" fill="${t.fgMuted}">Agentic RL, neural audio &amp; native workbenches, 3D vision, and retrieval systems.</text>
 
-  <!-- Zone 1: Hero + Open Right-Hand Snapshot -->
-  <text x="${CONTENT_LEFT}" y="88" class="sans" font-size="12.5" font-weight="500" fill="${t.fgMuted}">Full-Stack AI Engineer &amp; Researcher</text>
-  <text x="${CONTENT_LEFT}" y="128" class="sans" font-size="30" font-weight="600" letter-spacing="-0.6" fill="${t.fg}">Tech &amp; Life for&#160;<tspan fill="${t.terra}">Future.</tspan></text>
+  <line x1="584" y1="12" x2="584" y2="128" stroke="${t.line}" stroke-width="1" />
 
-  <line x1="${CONTENT_LEFT}" y1="150" x2="${CONTENT_LEFT}" y2="188" stroke="${t.terra}" stroke-width="2" />
-  <text x="${CONTENT_LEFT + 14}" y="162" class="sans" font-size="13.5" font-weight="600" fill="${t.fgSoft}">Building only what I truly wanna build.</text>
-  <text x="${CONTENT_LEFT + 14}" y="184" class="sans" font-size="12.2" font-weight="400" fill="${t.fgMuted}">Agentic RL, neural audio &amp; native workbenches, 3D vision, and retrieval systems.</text>
+  <text x="610" y="22" class="sans" font-size="12" font-weight="600" fill="${t.fgSoft}">Snapshot</text>
+  <circle cx="${CONTENT_RIGHT - 3.5}" cy="18" r="3.2" fill="${t.terra}" />
 
-  <line x1="564" y1="78" x2="564" y2="194" stroke="${t.line}" stroke-width="1" />
+  <text x="610" y="54" class="sans" font-size="12" font-weight="400" fill="${t.fgMuted}">Original repos</text>
+  <text x="${CONTENT_RIGHT}" y="54" text-anchor="end" class="mono" font-size="13.5" font-weight="600" fill="${t.fg}">${escapeXml(data.originalRepoCount)}</text>
+  <line x1="610" y1="66" x2="${CONTENT_RIGHT}" y2="66" stroke="${t.line}" stroke-width="1" stroke-dasharray="3 3" />
 
-  <text x="590" y="88" class="sans" font-size="12" font-weight="600" fill="${t.fgSoft}">Snapshot</text>
-  <circle cx="${CONTENT_RIGHT - 3.5}" cy="84" r="3.2" fill="${t.terra}" />
+  <text x="610" y="88" class="sans" font-size="12" font-weight="400" fill="${t.fgMuted}">Technical notes</text>
+  <text x="${CONTENT_RIGHT}" y="88" text-anchor="end" class="mono" font-size="13.5" font-weight="600" fill="${t.fg}">${escapeXml(data.blogPostCount)}</text>
+  <line x1="610" y1="100" x2="${CONTENT_RIGHT}" y2="100" stroke="${t.line}" stroke-width="1" stroke-dasharray="3 3" />
 
-  <text x="590" y="120" class="sans" font-size="12" font-weight="400" fill="${t.fgMuted}">Original repos</text>
-  <text x="${CONTENT_RIGHT}" y="120" text-anchor="end" class="mono" font-size="13.5" font-weight="600" fill="${t.fg}">${escapeXml(data.originalRepoCount)}</text>
-  <line x1="590" y1="132" x2="${CONTENT_RIGHT}" y2="132" stroke="${t.line}" stroke-width="1" stroke-dasharray="3 3" />
+  <text x="610" y="122" class="sans" font-size="12" font-weight="400" fill="${t.fgMuted}">Primary stack</text>
+  <text x="${CONTENT_RIGHT}" y="122" text-anchor="end" class="sans" font-size="12" font-weight="600" fill="${t.terra}">Go · Swift · TS · Rust</text>
 
-  <text x="590" y="154" class="sans" font-size="12" font-weight="400" fill="${t.fgMuted}">Technical notes</text>
-  <text x="${CONTENT_RIGHT}" y="154" text-anchor="end" class="mono" font-size="13.5" font-weight="600" fill="${t.fg}">${escapeXml(data.blogPostCount)}</text>
-  <line x1="590" y1="166" x2="${CONTENT_RIGHT}" y2="166" stroke="${t.line}" stroke-width="1" stroke-dasharray="3 3" />
-
-  <text x="590" y="188" class="sans" font-size="12" font-weight="400" fill="${t.fgMuted}">Primary stack</text>
-  <text x="${CONTENT_RIGHT}" y="188" text-anchor="end" class="sans" font-size="12" font-weight="600" fill="${t.terra}">Go · Swift · TS · Rust</text>
-
-  <line x1="${CONTENT_LEFT}" y1="216" x2="${CONTENT_RIGHT}" y2="216" stroke="${t.line}" stroke-width="1" />
+  <line x1="${CONTENT_LEFT}" y1="148" x2="${CONTENT_RIGHT}" y2="148" stroke="${t.line}" stroke-width="1" />
 
   <!-- Zone 2: 01 Selected Works (Open 2x2 Architectural Grid) -->
-  <text x="${CONTENT_LEFT}" y="246"><tspan class="mono" font-size="11.5" font-weight="600" fill="${t.terra}">01</tspan><tspan dx="8" class="sans" font-size="14" font-weight="600" fill="${t.fg}">Selected Works</tspan></text>
-  <text x="${CONTENT_RIGHT}" y="246" text-anchor="end" class="sans" font-size="11.5" font-weight="400" fill="${t.fgMuted}">Crafted from scratch</text>
-  <line x1="${CONTENT_LEFT}" y1="260" x2="${CONTENT_RIGHT}" y2="260" stroke="${t.line}" stroke-width="1" />
-  <line x1="440" y1="260" x2="440" y2="648" stroke="${t.line}" stroke-width="1" />
-  <line x1="${CONTENT_LEFT}" y1="454" x2="${CONTENT_RIGHT}" y2="454" stroke="${t.line}" stroke-width="1" />
+  <text x="${CONTENT_LEFT}" y="178"><tspan class="mono" font-size="11.5" font-weight="600" fill="${t.terra}">01</tspan><tspan dx="8" class="sans" font-size="14" font-weight="600" fill="${t.fg}">Selected Works</tspan></text>
+  <text x="${CONTENT_RIGHT}" y="178" text-anchor="end" class="sans" font-size="11.5" font-weight="400" fill="${t.fgMuted}">Crafted from scratch</text>
+  <line x1="${CONTENT_LEFT}" y1="192" x2="${CONTENT_RIGHT}" y2="192" stroke="${t.line}" stroke-width="1" />
+  <line x1="440" y1="192" x2="440" y2="580" stroke="${t.line}" stroke-width="1" />
+  <line x1="${CONTENT_LEFT}" y1="386" x2="${CONTENT_RIGHT}" y2="386" stroke="${t.line}" stroke-width="1" />
 
 ${worksMarkup}
 
-  <line x1="${CONTENT_LEFT}" y1="648" x2="${CONTENT_RIGHT}" y2="648" stroke="${t.line}" stroke-width="1" />
+  <line x1="${CONTENT_LEFT}" y1="580" x2="${CONTENT_RIGHT}" y2="580" stroke="${t.line}" stroke-width="1" />
 
   <!-- Zone 3: Open 2-Column Split (02 Latest Writing & 03 Stack & Focus) -->
-  <text x="${CONTENT_LEFT}" y="678"><tspan class="mono" font-size="11.5" font-weight="600" fill="${t.terra}">02</tspan><tspan dx="8" class="sans" font-size="14" font-weight="600" fill="${t.fg}">Latest Writing</tspan></text>
-  <text x="${writingRight}" y="678" text-anchor="end" class="sans" font-size="11.5" font-weight="400" fill="${t.fgMuted}">Synced via RSS</text>
+  <text x="${CONTENT_LEFT}" y="610"><tspan class="mono" font-size="11.5" font-weight="600" fill="${t.terra}">02</tspan><tspan dx="8" class="sans" font-size="14" font-weight="600" fill="${t.fg}">Latest Writing</tspan></text>
+  <text x="${writingRight}" y="610" text-anchor="end" class="sans" font-size="11.5" font-weight="400" fill="${t.fgMuted}">Synced via RSS</text>
 
-  <text x="${stackLeft}" y="678"><tspan class="mono" font-size="11.5" font-weight="600" fill="${t.terra}">03</tspan><tspan dx="8" class="sans" font-size="14" font-weight="600" fill="${t.fg}">Stack &amp; Focus</tspan></text>
-  <text x="${stackRight}" y="678" text-anchor="end" class="sans" font-size="11.5" font-weight="400" fill="${t.fgMuted}">Non-fork bytes</text>
+  <text x="${stackLeft}" y="610"><tspan class="mono" font-size="11.5" font-weight="600" fill="${t.terra}">03</tspan><tspan dx="8" class="sans" font-size="14" font-weight="600" fill="${t.fg}">Stack &amp; Focus</tspan></text>
+  <text x="${stackRight}" y="610" text-anchor="end" class="sans" font-size="11.5" font-weight="400" fill="${t.fgMuted}">Non-fork bytes</text>
 
-  <line x1="${CONTENT_LEFT}" y1="692" x2="${CONTENT_RIGHT}" y2="692" stroke="${t.line}" stroke-width="1" />
-  <line x1="${splitX}" y1="648" x2="${splitX}" y2="904" stroke="${t.line}" stroke-width="1" />
+  <line x1="${CONTENT_LEFT}" y1="624" x2="${CONTENT_RIGHT}" y2="624" stroke="${t.line}" stroke-width="1" />
+  <line x1="${splitX}" y1="580" x2="${splitX}" y2="832" stroke="${t.line}" stroke-width="1" />
 
   <g>
 ${postRows}
@@ -778,17 +760,14 @@ ${postRows}
 ${stackedRects}
     </g>
 ${langRows}
-    <line x1="${stackLeft}" y1="854" x2="${stackRight}" y2="854" stroke="${t.line}" stroke-width="1" stroke-dasharray="3 3" />
+    <line x1="${stackLeft}" y1="786" x2="${stackRight}" y2="786" stroke="${t.line}" stroke-width="1" stroke-dasharray="3 3" />
 ${focusMarkup}
   </g>
 
   <!-- Colophon Footer -->
-  <line x1="${CONTENT_LEFT}" y1="904" x2="${CONTENT_RIGHT}" y2="904" stroke="${t.line}" stroke-width="1" />
-  <text x="${CONTENT_LEFT}" y="930" class="mono" font-size="11.2"><tspan fill="${t.terra}" font-weight="600">$</tspan><tspan dx="6" fill="${t.fgSoft}">brew install zzqDeco/tap/llm2zeta</tspan></text>
-  <text x="${CONTENT_RIGHT}" y="930" text-anchor="end" class="sans" font-size="12"><tspan fill="${t.fgSoft}" font-weight="500">zzqdeco.github.io</tspan><tspan dx="8" fill="${t.fgFaint}">·</tspan><tspan dx="8" fill="${t.terra}" font-weight="500">thermotics@icloud.com</tspan></text>
-
-  <!-- Subtle outer sheet border -->
-  <rect x="0.5" y="0.5" width="${SHEET_W - 1}" height="${SHEET_H - 1}" rx="10" fill="none" stroke="${t.lineStrong}" stroke-width="1" />
+  <line x1="${CONTENT_LEFT}" y1="832" x2="${CONTENT_RIGHT}" y2="832" stroke="${t.line}" stroke-width="1" />
+  <text x="${CONTENT_LEFT}" y="857" class="mono" font-size="11.2"><tspan fill="${t.terra}" font-weight="600">$</tspan><tspan dx="6" fill="${t.fgSoft}">brew install zzqDeco/tap/llm2zeta</tspan></text>
+  <text x="${CONTENT_RIGHT}" y="857" text-anchor="end" class="sans" font-size="12"><tspan fill="${t.fgSoft}" font-weight="500">zzqdeco.github.io</tspan><tspan dx="8" fill="${t.fgFaint}">·</tspan><tspan dx="8" fill="${t.terra}" font-weight="500">thermotics@icloud.com</tspan></text>
 </svg>
 `;
 }
