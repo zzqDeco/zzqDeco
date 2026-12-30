@@ -149,38 +149,38 @@
   <g>
     <rect x="588" y="640" width="288" height="6" rx="3" fill="#161b22" />
     <g clip-path="url(#stack-bar-clip)">
-      <rect x="588.00" y="640" width="76.19" height="6" fill="#83a598" />
-      <rect x="665.69" y="640" width="69.45" height="6" fill="#ea6962" />
-      <rect x="736.64" y="640" width="49.57" height="6" fill="#d8a657" />
-      <rect x="787.71" y="640" width="43.66" height="6" fill="#d3869b" />
-      <rect x="832.87" y="640" width="17.32" height="6" fill="#89b482" />
-      <rect x="851.69" y="640" width="5.07" height="6" fill="#a9b665" />
-      <rect x="858.26" y="640" width="17.74" height="6" fill="#6e7681" />
+      <rect x="588.00" y="640" width="75.89" height="6" fill="#83a598" />
+      <rect x="665.39" y="640" width="69.19" height="6" fill="#ea6962" />
+      <rect x="736.08" y="640" width="49.38" height="6" fill="#d8a657" />
+      <rect x="786.96" y="640" width="44.64" height="6" fill="#d3869b" />
+      <rect x="833.10" y="640" width="17.30" height="6" fill="#89b482" />
+      <rect x="851.90" y="640" width="5.02" height="6" fill="#a9b665" />
+      <rect x="858.42" y="640" width="17.58" height="6" fill="#6e7681" />
     </g>
     <circle cx="591.8" cy="664" r="3.8" fill="#83a598" />
     <text x="603" y="668" class="sans" font-size="12.5" font-weight="600" fill="#e6edf3">Go</text>
     <text x="684" y="668" class="sans" font-size="11.5" font-weight="400" fill="#8b949e">6 repos</text>
     <rect x="740" y="662.5" width="74" height="4" rx="2" fill="#161b22" />
     <rect x="740" y="662.5" width="74" height="4" rx="2" fill="#83a598" />
-    <text x="876" y="668" text-anchor="end" class="mono" font-size="11.5" font-weight="500" fill="#c9d1d9">27.3%</text>
+    <text x="876" y="668" text-anchor="end" class="mono" font-size="11.5" font-weight="500" fill="#c9d1d9">27.2%</text>
     <circle cx="591.8" cy="685" r="3.8" fill="#ea6962" />
     <text x="603" y="689" class="sans" font-size="12.5" font-weight="600" fill="#e6edf3">Swift</text>
     <text x="684" y="689" class="sans" font-size="11.5" font-weight="400" fill="#8b949e">4 repos</text>
     <rect x="740" y="683.5" width="74" height="4" rx="2" fill="#161b22" />
     <rect x="740" y="683.5" width="67" height="4" rx="2" fill="#ea6962" />
-    <text x="876" y="689" text-anchor="end" class="mono" font-size="11.5" font-weight="500" fill="#c9d1d9">24.9%</text>
+    <text x="876" y="689" text-anchor="end" class="mono" font-size="11.5" font-weight="500" fill="#c9d1d9">24.8%</text>
     <circle cx="591.8" cy="706" r="3.8" fill="#d8a657" />
     <text x="603" y="710" class="sans" font-size="12.5" font-weight="600" fill="#e6edf3">TypeScript</text>
     <text x="684" y="710" class="sans" font-size="11.5" font-weight="400" fill="#8b949e">5 repos</text>
     <rect x="740" y="704.5" width="74" height="4" rx="2" fill="#161b22" />
     <rect x="740" y="704.5" width="48" height="4" rx="2" fill="#d8a657" />
-    <text x="876" y="710" text-anchor="end" class="mono" font-size="11.5" font-weight="500" fill="#c9d1d9">17.8%</text>
+    <text x="876" y="710" text-anchor="end" class="mono" font-size="11.5" font-weight="500" fill="#c9d1d9">17.7%</text>
     <circle cx="591.8" cy="727" r="3.8" fill="#d3869b" />
     <text x="603" y="731" class="sans" font-size="12.5" font-weight="600" fill="#e6edf3">Rust</text>
     <text x="684" y="731" class="sans" font-size="11.5" font-weight="400" fill="#8b949e">3 repos</text>
     <rect x="740" y="725.5" width="74" height="4" rx="2" fill="#161b22" />
-    <rect x="740" y="725.5" width="42" height="4" rx="2" fill="#d3869b" />
-    <text x="876" y="731" text-anchor="end" class="mono" font-size="11.5" font-weight="500" fill="#c9d1d9">15.6%</text>
+    <rect x="740" y="725.5" width="44" height="4" rx="2" fill="#d3869b" />
+    <text x="876" y="731" text-anchor="end" class="mono" font-size="11.5" font-weight="500" fill="#c9d1d9">16.0%</text>
     <circle cx="591.8" cy="748" r="3.8" fill="#89b482" />
     <text x="603" y="752" class="sans" font-size="12.5" font-weight="600" fill="#e6edf3">Python</text>
     <text x="684" y="752" class="sans" font-size="11.5" font-weight="400" fill="#8b949e">4 repos</text>
