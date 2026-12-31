@@ -30,39 +30,39 @@
     ]
   },
   "repos": {
-    "originalRepoCount": 28,
+    "originalRepoCount": 29,
     "topLanguages": [
       {
         "name": "Go",
-        "share": 0.272,
+        "share": 0.261,
         "repoCount": 6
       },
       {
         "name": "Swift",
-        "share": 0.248,
+        "share": 0.238,
         "repoCount": 4
       },
       {
         "name": "TypeScript",
-        "share": 0.177,
-        "repoCount": 5
+        "share": 0.188,
+        "repoCount": 6
       },
       {
         "name": "Rust",
-        "share": 0.16,
+        "share": 0.175,
         "repoCount": 3
       },
       {
         "name": "Python",
-        "share": 0.062,
+        "share": 0.059,
         "repoCount": 4
       },
       {
         "name": "Zig",
-        "share": 0.018,
+        "share": 0.017,
         "repoCount": 2
       }
     ],
-    "remainderShare": 0.063
+    "remainderShare": 0.062
   }
 }
