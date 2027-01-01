@@ -34,22 +34,22 @@
     "topLanguages": [
       {
         "name": "Go",
-        "share": 0.249,
+        "share": 0.246,
         "repoCount": 6
       },
       {
         "name": "Swift",
-        "share": 0.235,
+        "share": 0.234,
         "repoCount": 4
       },
       {
         "name": "Rust",
-        "share": 0.195,
+        "share": 0.202,
         "repoCount": 3
       },
       {
         "name": "TypeScript",
-        "share": 0.188,
+        "share": 0.185,
         "repoCount": 6
       },
       {
@@ -59,10 +59,10 @@
       },
       {
         "name": "Zig",
-        "share": 0.017,
+        "share": 0.016,
         "repoCount": 2
       }
     ],
-    "remainderShare": 0.059
+    "remainderShare": 0.06
   }
 }
