@@ -33,7 +33,7 @@
   <line x1="610" y1="66" x2="876" y2="66" stroke="#e6eaef" stroke-width="1" stroke-dasharray="3 3" />
 
   <text x="610" y="88" class="sans" font-size="12" font-weight="400" fill="#656d76">Technical notes</text>
-  <text x="876" y="88" text-anchor="end" class="mono" font-size="13.5" font-weight="600" fill="#1f2328">36</text>
+  <text x="876" y="88" text-anchor="end" class="mono" font-size="13.5" font-weight="600" fill="#1f2328">37</text>
   <line x1="610" y1="100" x2="876" y2="100" stroke="#e6eaef" stroke-width="1" stroke-dasharray="3 3" />
 
   <text x="610" y="122" class="sans" font-size="12" font-weight="400" fill="#656d76">Primary stack</text>
@@ -130,63 +130,63 @@
   <line x1="564" y1="580" x2="564" y2="832" stroke="#e6eaef" stroke-width="1" />
 
   <g>
-    <text x="4" y="654" class="mono" font-size="11" font-weight="600" fill="#9a3412">2026-12-13</text>
-    <text x="80" y="654" class="sans" font-size="11.8" font-weight="600" fill="#1f2328">从 TCP、UDP 到 QUIC：传输协议的设计演进与自建协议思考</text>
+    <text x="4" y="654" class="mono" font-size="11" font-weight="600" fill="#9a3412">2027-01-01</text>
+    <text x="80" y="654" class="sans" font-size="11.8" font-weight="600" fill="#1f2328">编程语言演进的工程账本：替换不等式、复杂度守恒与六大赛道切片</text>
     <line x1="4" y1="671" x2="540" y2="671" stroke="#e6eaef" stroke-width="1" stroke-dasharray="3 3" />
-    <text x="4" y="695" class="mono" font-size="11" font-weight="400" fill="#656d76">2026-10-27</text>
-    <text x="80" y="695" class="sans" font-size="11.8" font-weight="400" fill="#424a53">Claude Code 精读：工具证据、上下文工程与减少模型幻觉的设计</text>
+    <text x="4" y="695" class="mono" font-size="11" font-weight="400" fill="#656d76">2026-12-13</text>
+    <text x="80" y="695" class="sans" font-size="11.8" font-weight="400" fill="#424a53">从 TCP、UDP 到 QUIC：传输协议的设计演进与自建协议思考</text>
     <line x1="4" y1="712" x2="540" y2="712" stroke="#e6eaef" stroke-width="1" stroke-dasharray="3 3" />
-    <text x="4" y="736" class="mono" font-size="11" font-weight="400" fill="#656d76">2026-08-24</text>
-    <text x="80" y="736" class="sans" font-size="11.8" font-weight="400" fill="#424a53">TrustMark 论文精读：任意分辨率图像水印、频谱损失与可重水印工作流</text>
+    <text x="4" y="736" class="mono" font-size="11" font-weight="400" fill="#656d76">2026-10-27</text>
+    <text x="80" y="736" class="sans" font-size="11.8" font-weight="400" fill="#424a53">Claude Code 精读：工具证据、上下文工程与减少模型幻觉的设计</text>
     <line x1="4" y1="753" x2="540" y2="753" stroke="#e6eaef" stroke-width="1" stroke-dasharray="3 3" />
-    <text x="4" y="777" class="mono" font-size="11" font-weight="400" fill="#656d76">2026-07-22</text>
-    <text x="80" y="777" class="sans" font-size="11.8" font-weight="400" fill="#424a53">SUFLECA 论文精读：大规模 NOC 特征学习、几何一致匹配与零样本 CAD 对齐</text>
+    <text x="4" y="777" class="mono" font-size="11" font-weight="400" fill="#656d76">2026-08-24</text>
+    <text x="80" y="777" class="sans" font-size="11.8" font-weight="400" fill="#424a53">TrustMark 论文精读：任意分辨率图像水印、频谱损失与可重水印工作流</text>
     <line x1="4" y1="794" x2="540" y2="794" stroke="#e6eaef" stroke-width="1" stroke-dasharray="3 3" />
-    <text x="4" y="818" class="mono" font-size="11" font-weight="400" fill="#656d76">2026-07-20</text>
-    <text x="80" y="818" class="sans" font-size="11.8" font-weight="400" fill="#424a53">Neo4j 源码精读：属性图、Cypher 查询引擎、事务存储与图数据库工程</text>
+    <text x="4" y="818" class="mono" font-size="11" font-weight="400" fill="#656d76">2026-07-22</text>
+    <text x="80" y="818" class="sans" font-size="11.8" font-weight="400" fill="#424a53">SUFLECA 论文精读：大规模 NOC 特征学习、几何一致匹配与零样本 CAD 对齐</text>
   </g>
 
   <g>
     <rect x="588" y="640" width="288" height="6" rx="3" fill="#eff2f5" />
     <g clip-path="url(#stack-bar-clip)">
-      <rect x="588.00" y="640" width="72.82" height="6" fill="#076678" />
-      <rect x="662.32" y="640" width="66.40" height="6" fill="#9d0006" />
-      <rect x="730.22" y="640" width="52.45" height="6" fill="#b57614" />
-      <rect x="784.17" y="640" width="48.82" height="6" fill="#8f3f71" />
-      <rect x="834.49" y="640" width="16.46" height="6" fill="#427b58" />
-      <rect x="852.45" y="640" width="4.74" height="6" fill="#79740e" />
-      <rect x="858.69" y="640" width="17.31" height="6" fill="#8c959f" />
+      <rect x="588.00" y="640" width="69.47" height="6" fill="#076678" />
+      <rect x="658.97" y="640" width="65.56" height="6" fill="#9d0006" />
+      <rect x="726.03" y="640" width="54.41" height="6" fill="#8f3f71" />
+      <rect x="781.94" y="640" width="52.45" height="6" fill="#b57614" />
+      <rect x="835.89" y="640" width="15.90" height="6" fill="#427b58" />
+      <rect x="853.29" y="640" width="4.74" height="6" fill="#79740e" />
+      <rect x="859.53" y="640" width="16.47" height="6" fill="#8c959f" />
     </g>
     <circle cx="591.8" cy="664" r="3.8" fill="#076678" />
     <text x="603" y="668" class="sans" font-size="12.5" font-weight="600" fill="#1f2328">Go</text>
     <text x="684" y="668" class="sans" font-size="11.5" font-weight="400" fill="#656d76">6 repos</text>
     <rect x="740" y="662.5" width="74" height="4" rx="2" fill="#eff2f5" />
     <rect x="740" y="662.5" width="74" height="4" rx="2" fill="#076678" />
-    <text x="876" y="668" text-anchor="end" class="mono" font-size="11.5" font-weight="500" fill="#424a53">26.1%</text>
+    <text x="876" y="668" text-anchor="end" class="mono" font-size="11.5" font-weight="500" fill="#424a53">24.9%</text>
     <circle cx="591.8" cy="685" r="3.8" fill="#9d0006" />
     <text x="603" y="689" class="sans" font-size="12.5" font-weight="600" fill="#1f2328">Swift</text>
     <text x="684" y="689" class="sans" font-size="11.5" font-weight="400" fill="#656d76">4 repos</text>
     <rect x="740" y="683.5" width="74" height="4" rx="2" fill="#eff2f5" />
-    <rect x="740" y="683.5" width="67" height="4" rx="2" fill="#9d0006" />
-    <text x="876" y="689" text-anchor="end" class="mono" font-size="11.5" font-weight="500" fill="#424a53">23.8%</text>
-    <circle cx="591.8" cy="706" r="3.8" fill="#b57614" />
-    <text x="603" y="710" class="sans" font-size="12.5" font-weight="600" fill="#1f2328">TypeScript</text>
-    <text x="684" y="710" class="sans" font-size="11.5" font-weight="400" fill="#656d76">6 repos</text>
+    <rect x="740" y="683.5" width="70" height="4" rx="2" fill="#9d0006" />
+    <text x="876" y="689" text-anchor="end" class="mono" font-size="11.5" font-weight="500" fill="#424a53">23.5%</text>
+    <circle cx="591.8" cy="706" r="3.8" fill="#8f3f71" />
+    <text x="603" y="710" class="sans" font-size="12.5" font-weight="600" fill="#1f2328">Rust</text>
+    <text x="684" y="710" class="sans" font-size="11.5" font-weight="400" fill="#656d76">3 repos</text>
     <rect x="740" y="704.5" width="74" height="4" rx="2" fill="#eff2f5" />
-    <rect x="740" y="704.5" width="53" height="4" rx="2" fill="#b57614" />
-    <text x="876" y="710" text-anchor="end" class="mono" font-size="11.5" font-weight="500" fill="#424a53">18.8%</text>
-    <circle cx="591.8" cy="727" r="3.8" fill="#8f3f71" />
-    <text x="603" y="731" class="sans" font-size="12.5" font-weight="600" fill="#1f2328">Rust</text>
-    <text x="684" y="731" class="sans" font-size="11.5" font-weight="400" fill="#656d76">3 repos</text>
+    <rect x="740" y="704.5" width="58" height="4" rx="2" fill="#8f3f71" />
+    <text x="876" y="710" text-anchor="end" class="mono" font-size="11.5" font-weight="500" fill="#424a53">19.5%</text>
+    <circle cx="591.8" cy="727" r="3.8" fill="#b57614" />
+    <text x="603" y="731" class="sans" font-size="12.5" font-weight="600" fill="#1f2328">TypeScript</text>
+    <text x="684" y="731" class="sans" font-size="11.5" font-weight="400" fill="#656d76">6 repos</text>
     <rect x="740" y="725.5" width="74" height="4" rx="2" fill="#eff2f5" />
-    <rect x="740" y="725.5" width="50" height="4" rx="2" fill="#8f3f71" />
-    <text x="876" y="731" text-anchor="end" class="mono" font-size="11.5" font-weight="500" fill="#424a53">17.5%</text>
+    <rect x="740" y="725.5" width="56" height="4" rx="2" fill="#b57614" />
+    <text x="876" y="731" text-anchor="end" class="mono" font-size="11.5" font-weight="500" fill="#424a53">18.8%</text>
     <circle cx="591.8" cy="748" r="3.8" fill="#427b58" />
     <text x="603" y="752" class="sans" font-size="12.5" font-weight="600" fill="#1f2328">Python</text>
     <text x="684" y="752" class="sans" font-size="11.5" font-weight="400" fill="#656d76">4 repos</text>
     <rect x="740" y="746.5" width="74" height="4" rx="2" fill="#eff2f5" />
     <rect x="740" y="746.5" width="17" height="4" rx="2" fill="#427b58" />
-    <text x="876" y="752" text-anchor="end" class="mono" font-size="11.5" font-weight="500" fill="#424a53">5.9%</text>
+    <text x="876" y="752" text-anchor="end" class="mono" font-size="11.5" font-weight="500" fill="#424a53">5.7%</text>
     <circle cx="591.8" cy="769" r="3.8" fill="#79740e" />
     <text x="603" y="773" class="sans" font-size="12.5" font-weight="600" fill="#1f2328">Zig</text>
     <text x="684" y="773" class="sans" font-size="11.5" font-weight="400" fill="#656d76">2 repos</text>

@@ -1,7 +1,12 @@
 {
   "rss": {
-    "blogPostCount": 36,
+    "blogPostCount": 37,
     "latestPosts": [
+      {
+        "title": "编程语言演进的工程账本：替换不等式、复杂度守恒与六大赛道切片",
+        "link": "https://zzqdeco.github.io/blog/programming-language-evolution-replacement-inequality-and-engineering-tradeoffs/",
+        "pubDate": "2027-01-01"
+      },
       {
         "title": "从 TCP、UDP 到 QUIC：传输协议的设计演进与自建协议思考",
         "link": "https://zzqdeco.github.io/blog/tcp-udp-quic-transport-protocol-evolution-and-custom-protocol-design/",
@@ -21,11 +26,6 @@
         "title": "SUFLECA 论文精读：大规模 NOC 特征学习、几何一致匹配与零样本 CAD 对齐",
         "link": "https://zzqdeco.github.io/blog/sufleca-cad-to-image-alignment-feature-learning-paper-reading/",
         "pubDate": "2026-07-22"
-      },
-      {
-        "title": "Neo4j 源码精读：属性图、Cypher 查询引擎、事务存储与图数据库工程",
-        "link": "https://zzqdeco.github.io/blog/neo4j-graph-database-cypher-storage-engine-source-reading/",
-        "pubDate": "2026-07-20"
       }
     ]
   },
@@ -34,13 +34,18 @@
     "topLanguages": [
       {
         "name": "Go",
-        "share": 0.261,
+        "share": 0.249,
         "repoCount": 6
       },
       {
         "name": "Swift",
-        "share": 0.238,
+        "share": 0.235,
         "repoCount": 4
+      },
+      {
+        "name": "Rust",
+        "share": 0.195,
+        "repoCount": 3
       },
       {
         "name": "TypeScript",
@@ -48,13 +53,8 @@
         "repoCount": 6
       },
       {
-        "name": "Rust",
-        "share": 0.175,
-        "repoCount": 3
-      },
-      {
         "name": "Python",
-        "share": 0.059,
+        "share": 0.057,
         "repoCount": 4
       },
       {
@@ -63,6 +63,6 @@
         "repoCount": 2
       }
     ],
-    "remainderShare": 0.062
+    "remainderShare": 0.059
   }
 }
